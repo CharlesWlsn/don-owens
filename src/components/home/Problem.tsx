@@ -1,0 +1,121 @@
+"use client";
+
+import { useRef } from "react";
+import { Counter } from "@/components/motion/Counter";
+import { Parallax } from "@/components/motion/Parallax";
+import { stats } from "@/content/site";
+import { gsap, MQ, SplitText} from "@/lib/gsap";
+import { useDeferredGSAP } from "@/lib/schedule";
+
+export function Problem() {
+  const ref = useRef<HTMLElement>(null);
+
+  useDeferredGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
+      const q = gsap.utils.selector(el);
+      const mm = gsap.matchMedia();
+
+      mm.add(MQ.motion, () => {
+        // Words light up as you read down the statement.
+        const split = SplitText.create(q("[data-statement]"), { type: "words", aria: "none" });
+        gsap.fromTo(
+          split.words,
+          { opacity: 0.14 },
+          {
+            opacity: 1,
+            ease: "none",
+            stagger: 0.1,
+            scrollTrigger: { trigger: q("[data-statement]")[0], start: "top 75%", end: "bottom 45%", scrub: true },
+          }
+        );
+
+        gsap.from(q("[data-stat]"), {
+          y: 50,
+          autoAlpha: 0,
+          duration: 1.2,
+          ease: "expo.out",
+          stagger: 0.15,
+          scrollTrigger: { trigger: q("[data-stats]")[0], start: "top 80%", once: true },
+        });
+        gsap.from(q("[data-stat-line]"), {
+          scaleX: 0,
+          transformOrigin: "left center",
+          duration: 1.6,
+          ease: "expo.inOut",
+          stagger: 0.15,
+          scrollTrigger: { trigger: q("[data-stats]")[0], start: "top 80%", once: true },
+        });
+
+        return () => split.revert();
+      });
+    },
+    { scope: ref }
+  );
+
+  return (
+    <section
+      ref={ref}
+      id="problem"
+      data-theme="dark"
+      aria-labelledby="problem-title"
+      className="grain relative isolate overflow-hidden bg-smog-900 pb-28 pt-24 md:pb-40 md:pt-32"
+    >
+      <Parallax speed={20} className="absolute inset-x-0 -top-[20%] -z-10 h-[140%]">
+        <div
+          aria-hidden="true"
+          className="size-full bg-[url(/textures/smoke.webp)] bg-cover bg-center opacity-70"
+        />
+      </Parallax>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-smog-900 via-smog-950/30 to-smog-950"
+      />
+
+      <div className="container-x">
+        <div className="flex items-center gap-4">
+          <span className="eyebrow text-steel-400">01</span>
+          <span className="h-px w-10 bg-steel-400/40" />
+          <h2 id="problem-title" className="eyebrow text-steel-300">
+            Helpless
+          </h2>
+        </div>
+
+        <p
+          data-statement
+          className="mt-10 max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] font-light leading-[1.12] tracking-[-0.01em] text-white text-balance md:mt-14"
+        >
+          The headlines say it&apos;s already too late. The solutions sound expensive, distant, and
+          political. So most of us do the only thing that feels possible:{" "}
+          <span className="text-steel-300">we look away.</span>
+        </p>
+
+        <div data-stats className="mt-20 grid gap-12 md:mt-28 md:grid-cols-3 md:gap-10">
+          {stats.map((s) => (
+            <div key={s.label} data-stat className="relative pt-8">
+              <span
+                data-stat-line
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-white/50 via-white/15 to-transparent"
+              />
+              <p className="display flex items-baseline gap-2 text-[clamp(3rem,6vw,5.2rem)] font-extralight text-white">
+                <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} />
+                {s.unit && <span className="text-[0.3em] tracking-[0.2em] text-steel-300">{s.unit}</span>}
+              </p>
+              <p className="mt-4 max-w-xs text-[0.98rem] leading-relaxed text-steel-300">{s.label}</p>
+              <a
+                href={s.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-xs tracking-wide text-steel-400 underline decoration-steel-400/30 underline-offset-4 transition-colors hover:text-white"
+              >
+                Source: {s.source}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

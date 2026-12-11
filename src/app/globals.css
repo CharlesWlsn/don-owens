@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette sampled from the cover */
+  --color-smog-950: #0d1314;
+  --color-smog-900: #151e1f;
+  --color-smog-800: #1f2b2c;
+  --color-smog-700: #2e3e3f;
+  --color-smog-600: #435455;
+  --color-steel-400: #8fa0a6;
+  --color-steel-300: #b3c1c5;
+  --color-ocean-950: #082436;
+  --color-ocean-900: #0e3a5c;
+  --color-ocean-700: #1d5a85;
+  --color-sky-600: #1d70a8;
+  --color-sky-500: #3e9bd6;
+  --color-sky-400: #6bb6e4;
+  --color-sky-300: #97cce3;
+  --color-sky-200: #cfe6f3;
+  --color-sky-100: #e6f2f9;
+  --color-cloud-50: #f6fafd;
+  --color-cta: #1f78b4;
+  --color-cta-hover: #1a6aa0;
+  --color-leaf-500: #4c8a26;
+  --color-leaf-400: #7cb850;
+
+  --font-display: var(--font-lexend-exa), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  background: var(--color-smog-950);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-cloud-50);
+  background: var(--color-smog-950);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sky-500);
+  color: white;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 0.92;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 88rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Subtle film grain for depth */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/textures/grain.svg");
+    background-size: 220px;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Focus ring that works on dark and light backgrounds */
+:focus-visible {
+  outline: 2px solid var(--color-sky-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Intro choreography: hide hero pieces only once we know JS + motion are on
+ * (class set by an inline script before paint). A failsafe reveals them if
+ * the animation never runs.
+ */
+.js-intro [data-intro] {
+  visibility: hidden;
+  animation: intro-failsafe 0s linear 3s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Hero split position = intro reveal + scroll takeover. */
+[data-hero] {
+  --intro: 50%;
+  --scroll: 0%;
+  --split: calc(var(--intro) + var(--scroll));
+}
+.js-intro [data-hero] {
+  --intro: 100%;
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/*
+ * Gradient display text that survives SplitText: the gradient lives in a
+ * custom property and is painted only on leaf nodes (the text before split,
+ * each char after), so masked characters never ghost through.
+ */
+.grad-text:not(:has(*)),
+.grad-text :not(:has(*)) {
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-silver {
+  --grad: linear-gradient(180deg, #ffffff 10%, #b3c1c5 95%);
+}
+.grad-silver-sky {
+  --grad: linear-gradient(180deg, #ffffff 5%, #e6f2f9 45%, #97cce3 100%);
+}
+.grad-ocean {
+  --grad: linear-gradient(180deg, #1d5a85 10%, #0e3a5c 95%);
+}
+.grad-sky {
+  --grad: linear-gradient(180deg, #2b83bf 5%, #1d5a85 50%, #0e3a5c 100%);
+}
+
+/* Hero book entrance: CSS, so it starts at first paint (LCP) instead of after hydration. */
+.js-motion [data-hero-book] {
+  animation: hero-book-in 1.8s var(--ease-out-expo) 0.35s backwards;
+}
+.js-motion [data-hero-book] [data-book-scroll] {
+  animation: hero-book-spin 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+}
+/* No opacity fade: the cover must count as painted at first paint (LCP). */
+@keyframes hero-book-in {
+  from {
+    transform: translateY(70px) scale(0.92);
+  }
+}
+@keyframes hero-book-spin {
+  from {
+    transform: rotateY(-70deg);
+  }
+}
