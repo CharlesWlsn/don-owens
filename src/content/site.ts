@@ -189,7 +189,7 @@ export const author = {
     "Don Owens is a leading expert in hydrogen-related engine and energy technologies.",
     "The author of the book, Burn Fuel Better, Mr. Owens has dedicated the past decade to creating a customized hydrogen solution that is now broadly applicable – the LeefH2. Mr. Owens owns 19 patents and has personally tested and verified his technology in laboratories approved by the U.S. Environmental Protection Agency.",
     "Previously, Mr. Owens was CEO of Business Internet Systems (BIS). In the late 00s, he launched a first-of-its-kind online platform that serviced the significant business card printing needs of the U.S. Congress, the Executive Office, and the Department of State. He also spearheaded early web and networked database optimization for the U.S. Census Bureau.",
-    "Burn Fuel Better brings those worlds together. It's written for anyone who has felt helpless about climate change and is ready to trade dread for a practical plan.",
+    "Burn Fuel Better brings that experience together. It's written for anyone who has felt helpless about climate change and is ready to trade dread for a practical plan.",
   ],
   // TODO(content): real numbers
   highlights: [
