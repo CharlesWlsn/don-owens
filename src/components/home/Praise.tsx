@@ -1,3 +1,4 @@
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { Marquee } from "@/components/motion/Marquee";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -26,8 +27,9 @@ export function Praise() {
       id="praise"
       data-theme="light"
       aria-labelledby="praise-title"
-      className="relative overflow-hidden bg-sky-100 pb-28 pt-24 text-ocean-900 md:pb-36 md:pt-32"
+      className="relative isolate overflow-hidden bg-sky-100 pb-28 pt-24 text-ocean-900 md:pb-36 md:pt-32"
     >
+      <Atmosphere kind="clouds" tone="pale" reverse className="-z-10" />
       <div className="container-x">
         <div className="flex items-center gap-4">
           <span className="eyebrow text-sky-600">05</span>

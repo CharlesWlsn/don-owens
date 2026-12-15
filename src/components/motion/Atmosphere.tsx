@@ -6,10 +6,13 @@
  */
 export function Atmosphere({
   kind,
+  tone,
   reverse = false,
   className = "",
 }: {
   kind: "smoke" | "clouds";
+  /** "pale": shaded clouds that still read on near-white backgrounds. */
+  tone?: "pale";
   /** Drift left-to-right instead of right-to-left. */
   reverse?: boolean;
   className?: string;
@@ -18,6 +21,7 @@ export function Atmosphere({
     <div
       aria-hidden="true"
       data-atmo={kind}
+      data-tone={tone}
       data-reverse={reverse ? "" : undefined}
       className={`atmo pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >

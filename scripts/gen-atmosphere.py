@@ -1,7 +1,9 @@
 """
 Generates the drifting atmosphere sprites in public/textures/:
   smoke-a.webp, smoke-b.webp  (gray wisps on transparent, for dark sections)
-  cloud-a.webp, cloud-b.webp  (white puffs on transparent, for light sections)
+  cloud-a.webp, cloud-b.webp  (white puffs on transparent, for sky backgrounds)
+  cloud-pale-a.webp, cloud-pale-b.webp  (white puffs with blue-gray shaded
+      undersides, so they still read on near-white sections)
 
 Each tile is 2:1 and wraps seamlessly left-to-right, so a CSS translate loop
 never shows a seam. Noise is built in frequency space (1/f^beta), which is
@@ -50,8 +52,10 @@ def band(center, width):
 
 
 def save(name, rgb, alpha):
+    """rgb is one (r, g, b) color or a per-pixel (H, W, 3) array."""
     a = (np.clip(alpha, 0, 1) * 255).astype(np.uint8)
-    img = np.dstack([np.broadcast_to(np.array(rgb, np.uint8), (H, W, 3)), a])
+    color = np.broadcast_to(np.asarray(rgb, np.float32), (H, W, 3))
+    img = np.dstack([np.clip(color, 0, 255).astype(np.uint8), a])
     Image.fromarray(img, "RGBA").save(f"{OUT}/{name}.webp", quality=70, method=6, alpha_quality=90)
 
 
@@ -74,3 +78,19 @@ for name, seed, bands in [
     mass = np.clip(sum(band(c, w) for c, w in bands), 0, 1)
     alpha = soften(smoothstep(0.1, 1.6, n) * mass, 2.5) * 0.95
     save(name, (255, 255, 255), alpha)
+
+# Pale clouds: same puffs, lit from above. Pixels with more cloud above them
+# fall into shade, which gives each puff an edge on near-white backgrounds.
+WHITE = np.array([255, 255, 255], np.float32)
+SHADE = np.array([214, 247, 255], np.float32)
+for name, seed, bands in [
+    ("cloud-pale-a", 5, [(0.3, 0.22), (0.75, 0.2)]),
+    ("cloud-pale-b", 17, [(0.5, 0.3)]),
+]:
+    n = fractal(seed, 2.8, sx=1.6) + 0.2 * fractal(seed + 1, 1.8, sx=1.3, lo=5)
+    mass = np.clip(sum(band(c, w) for c, w in bands), 0, 1)
+    alpha = soften(smoothstep(0.1, 1.6, n) * mass, 2.5)
+    padded = np.vstack([np.zeros((48, W), np.float32), alpha])
+    above = np.mean([padded[48 - d : 48 - d + H] for d in range(4, 48, 4)], axis=0)
+    shade = np.clip(above * 1.3, 0, 1)[..., None] * 0.8
+    save(name, WHITE * (1 - shade) + SHADE * shade, np.clip(alpha * 1.1, 0, 1))

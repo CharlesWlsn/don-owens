@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { AuthorPortrait } from "@/components/ui/AuthorPortrait";
@@ -45,8 +46,9 @@ export function AuthorTeaser() {
       id="author"
       data-theme="light"
       aria-labelledby="author-title"
-      className="relative overflow-hidden bg-gradient-to-b from-cloud-50 to-sky-100 py-24 text-ocean-900 md:py-36"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-cloud-50 to-sky-100 py-24 text-ocean-900 md:py-36"
     >
+      <Atmosphere kind="clouds" tone="pale" className="-z-10" />
       <div className="container-x grid items-center gap-14 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
           <div data-portrait className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgba(14,58,92,0.55)]">

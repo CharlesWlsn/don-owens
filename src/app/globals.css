@@ -229,6 +229,17 @@ html.lenis body {
   opacity: 0.85;
 }
 
+/* Pale tone: the same drift with shaded sprites, for near-white sections. */
+[data-atmo="clouds"][data-tone="pale"] [data-layer="back"] {
+  --sprite: url("/textures/cloud-pale-b.webp");
+  opacity: 0.85;
+}
+[data-atmo="clouds"][data-tone="pale"] [data-layer="front"] {
+  --sprite: url("/textures/cloud-pale-a.webp");
+  /* Shading is luminance-matched to sky-100, so full strength never lowers text contrast. */
+  opacity: 1;
+}
+
 @keyframes atmo-drift {
   from {
     transform: translate3d(0, 0, 0);
