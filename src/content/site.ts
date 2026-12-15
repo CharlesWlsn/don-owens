@@ -225,7 +225,7 @@ export const author = {
   ],
 } as const;
 
-/** TODO(content): replace with real endorsements and reviews. */
+/** Reader reviews. `quotes` are review headlines shown in the carousel. */
 export const praise = {
   featured: {
     quote:
@@ -236,12 +236,10 @@ export const praise = {
     href: "https://www.amazon.com/gp/profile/amzn1.account.AFXW3HV3MUC5AOKGQU32XDTTKOFA?ref=cm_cr_dp_d_bdcrb_top",
   },
   quotes: [
-    { quote: "Clear, practical, and surprisingly optimistic.", name: "Reader Review", role: "Amazon" },
-    { quote: "An engineer's clarity with a lawyer's eye for what actually gets done.", name: "Reviewer Name", role: "Industry Leader" },
-    { quote: "I finished it feeling useful instead of guilty.", name: "Reader Review", role: "Amazon" },
-    { quote: "Required reading for anyone who runs a plant, a fleet, or a city.", name: "Reviewer Name", role: "Energy Executive" },
-    { quote: "The antidote to climate despair.", name: "Reviewer Name", role: "Podcast Host" },
-    { quote: "Makes the science accessible without dumbing it down.", name: "Reader Review", role: "Goodreads" },
+    { quote: "Great ideas with lots of evidence", name: "Phil Bolos" },
+    { quote: "A Practical Call to Rethink Our Impact on the Planet", name: "Amy K." },
+    { quote: "A Different Perspective on Climate Change", name: "Robin" },
+    { quote: "A way to understand fuel", name: "Candice B Wilcox" },
   ],
 } as const;
 

@@ -4,24 +4,33 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { praise } from "@/content/site";
 
-function QuoteCard({ quote, name, role }: { quote: string; name: string; role: string }) {
+type Review = (typeof praise.quotes)[number];
+
+/** `copy`: a visual repeat for the loop, hidden from screen readers and keyboard focus. */
+function QuoteCard({ quote, name, copy = false }: Review & { copy?: boolean }) {
   return (
-    <figure className="flex w-[22rem] shrink-0 flex-col justify-between rounded-3xl bg-white p-7 ring-1 ring-ocean-900/8 md:w-[26rem]">
+    <figure
+      aria-hidden={copy || undefined}
+      inert={copy}
+      className="flex w-[22rem] shrink-0 flex-col justify-between rounded-3xl bg-white p-7 ring-1 ring-ocean-900/8 md:w-[26rem]"
+    >
       <blockquote className="text-[1.05rem] leading-relaxed text-ocean-900">&ldquo;{quote}&rdquo;</blockquote>
       <figcaption className="mt-6 flex items-center gap-3 text-sm">
-        <span aria-hidden="true" className="flex gap-0.5 text-sky-500">
+        <span role="img" aria-label="5 out of 5 stars" className="flex gap-0.5 text-sky-500">
           {"★★★★★"}
         </span>
-        <span className="text-ocean-900/70">
-          {name} · {role}
-        </span>
+        <span className="text-ocean-900/70">{name}</span>
       </figcaption>
     </figure>
   );
 }
 
+// Both rows loop every review; the second starts halfway through so the rows never line up.
+// Screen readers get the reviews once, from the first pass of the top row.
+const rowA = praise.quotes;
+const rowB = [...praise.quotes.slice(2), ...praise.quotes.slice(0, 2)];
+
 export function Praise() {
-  const half = Math.ceil(praise.quotes.length / 2);
   return (
     <section
       id="praise"
@@ -69,20 +78,21 @@ export function Praise() {
       </div>
 
       <div className="mt-20 flex flex-col gap-5 md:mt-24">
+        {/* Each row repeats its list once so one loop copy is wider than any screen. */}
         <Marquee duration={70}>
-          {praise.quotes.slice(0, half).map((q) => (
+          {rowA.map((q) => (
             <QuoteCard key={q.quote} {...q} />
           ))}
-          {praise.quotes.slice(0, half).map((q) => (
-            <QuoteCard key={`${q.quote}-b`} {...q} />
+          {rowA.map((q) => (
+            <QuoteCard key={`${q.quote}-b`} {...q} copy />
           ))}
         </Marquee>
         <Marquee duration={80} reverse>
-          {praise.quotes.slice(half).map((q) => (
-            <QuoteCard key={q.quote} {...q} />
+          {rowB.map((q) => (
+            <QuoteCard key={q.quote} {...q} copy />
           ))}
-          {praise.quotes.slice(half).map((q) => (
-            <QuoteCard key={`${q.quote}-b`} {...q} />
+          {rowB.map((q) => (
+            <QuoteCard key={`${q.quote}-b`} {...q} copy />
           ))}
         </Marquee>
       </div>

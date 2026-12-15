@@ -20,7 +20,8 @@ export function Marquee({
         style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}
       >
         <div className="flex shrink-0 gap-5 pr-5">{children}</div>
-        <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
+        {/* Visual duplicate for the seamless loop: hidden from assistive tech and focus. */}
+        <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true" inert>
           {children}
         </div>
       </div>

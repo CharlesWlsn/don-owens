@@ -152,8 +152,8 @@ export default function BookPage() {
                     </a>
                   ) : (
                     <span className="font-medium text-ocean-900">{q.name}</span>
-                  )}{" "}
-                  · {q.role}
+                  )}
+                  {"role" in q && <> · {q.role}</>}
                 </figcaption>
               </figure>
             ))}
