@@ -9,8 +9,8 @@ import { Timeline } from "@/components/ui/Timeline";
 import { author, book } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Don Owens",
-  description: `${author.name}: ${author.credential}. Author of ${book.title}.`,
+  title: `About ${author.formalName}`,
+  description: `${author.formalName}: ${author.credential}. Author of ${book.title}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About the author"
-        title={author.name}
+        title={author.formalName}
         lead={author.credential}
         aside={
           <div className="mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] md:ml-auto md:mr-0">
