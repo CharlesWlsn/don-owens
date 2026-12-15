@@ -141,7 +141,19 @@ export default function BookPage() {
               <figure key={q.quote} className="break-inside-avoid rounded-3xl bg-white p-8 ring-1 ring-ocean-900/8">
                 <blockquote className="text-[1.08rem] leading-relaxed">&ldquo;{q.quote}&rdquo;</blockquote>
                 <figcaption className="mt-6 text-sm text-ocean-900/70">
-                  <span className="font-medium text-ocean-900">{q.name}</span> · {q.role}
+                  {"href" in q ? (
+                    <a
+                      href={q.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-ocean-900 underline decoration-ocean-900/30 underline-offset-4 transition-colors hover:decoration-ocean-900"
+                    >
+                      {q.name}
+                    </a>
+                  ) : (
+                    <span className="font-medium text-ocean-900">{q.name}</span>
+                  )}{" "}
+                  · {q.role}
                 </figcaption>
               </figure>
             ))}

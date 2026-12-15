@@ -53,7 +53,14 @@ export function Praise() {
             <figcaption className="mt-8 flex items-center gap-4">
               <span className="h-px w-10 bg-ocean-900/30" />
               <span className="text-sm">
-                <span className="font-medium">{praise.featured.name}</span>
+                <a
+                  href={praise.featured.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline decoration-ocean-900/30 underline-offset-4 transition-colors hover:decoration-ocean-900"
+                >
+                  {praise.featured.name}
+                </a>
                 <span className="text-ocean-900/80"> · {praise.featured.role}</span>
               </span>
             </figcaption>

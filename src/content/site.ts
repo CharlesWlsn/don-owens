@@ -229,9 +229,11 @@ export const author = {
 export const praise = {
   featured: {
     quote:
-      "Finally, a climate book that treats readers like adults. Owens trades doom for engineering, and the result is the most hopeful thing I've read on the subject in years.",
-    name: "Reviewer Name",
-    role: "Title, Publication",
+      "Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change by Don Owens is an excellent look at current practices and the strategies which can be used to create a better tomorrow for future generations.",
+    name: "Phil Bolos",
+    role: "Burn Fuel Better",
+    /** Reviewer's Amazon profile; the name links here. */
+    href: "https://www.amazon.com/gp/profile/amzn1.account.AFXW3HV3MUC5AOKGQU32XDTTKOFA?ref=cm_cr_dp_d_bdcrb_top",
   },
   quotes: [
     { quote: "Clear, practical, and surprisingly optimistic.", name: "Reader Review", role: "Amazon" },
