@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { TextLink } from "@/components/ui/Button";
 import { PageHeader, SectionLabel } from "@/components/ui/PageHeader";
+import { ReviewsMotion } from "./ReviewsMotion";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { book, praise, professional, reviewDate } from "@/content/site";
 
@@ -16,9 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/reviews" },
 };
 
-function Stars() {
+function Stars(props: React.HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span role="img" aria-label="5 out of 5 stars" className="flex gap-0.5 text-sky-500">
+    <span role="img" aria-label="5 out of 5 stars" className="flex gap-0.5 text-sky-500" {...props}>
       {"★★★★★"}
     </span>
   );
@@ -35,6 +36,8 @@ export default function ReviewsPage() {
         lead={`Reader reviews of ${book.title}: ${book.subtitle}.`}
       />
 
+      {/* Scroll choreography for the three review sections (see ReviewsMotion). */}
+      <ReviewsMotion>
       {/* Professional reviews */}
       <section data-theme="light" className="relative isolate overflow-hidden bg-sky-100 py-24 text-ocean-900 md:py-32">
         <Atmosphere kind="clouds" tone="pale" className="-z-10" />
@@ -44,10 +47,13 @@ export default function ReviewsPage() {
             From reviewers and the press.
           </SplitHeading>
 
-          <Reveal stagger={0.12} className="mt-12 grid gap-5 lg:grid-cols-12">
+          <div className="mt-12 grid gap-5 lg:grid-cols-12">
             {/* Readers' Favorite: the independent, rated review */}
-            <figure className="flex flex-col rounded-[2rem] bg-white p-8 shadow-[0_40px_80px_-50px_rgba(14,58,92,0.6)] ring-1 ring-ocean-900/8 md:p-12 lg:col-span-8">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+            <figure
+              data-rv-feature
+              className="flex flex-col rounded-[2rem] bg-white p-8 shadow-[0_40px_80px_-50px_rgba(14,58,92,0.6)] ring-1 ring-ocean-900/8 md:p-12 lg:col-span-8"
+            >
+              <div data-rv-reveal className="flex flex-wrap items-center justify-between gap-4">
                 <Image
                   src={professional.review.logo.src}
                   width={professional.review.logo.width}
@@ -57,20 +63,20 @@ export default function ReviewsPage() {
                   className="h-9 w-auto md:h-10"
                 />
                 <span className="flex items-center gap-3 rounded-full bg-sky-100 px-4 py-2 text-sm">
-                  <Stars />
+                  <Stars data-rv-stars />
                   <span className="font-medium">Five-star review</span>
                 </span>
               </div>
-              <span aria-hidden="true" className="display mt-10 block text-[5rem] leading-[0.5] text-sky-500/40">
+              <span data-rv-reveal aria-hidden="true" className="display mt-10 block text-[5rem] leading-[0.5] text-sky-500/40">
                 &ldquo;
               </span>
-              <blockquote className="mt-2 text-[clamp(1.45rem,2.6vw,2.2rem)] font-light leading-[1.25] tracking-[-0.01em] text-balance">
+              <blockquote data-rv-words className="mt-2 text-[clamp(1.45rem,2.6vw,2.2rem)] font-light leading-[1.25] tracking-[-0.01em] text-balance">
                 {professional.review.pull}
               </blockquote>
-              <p className="mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-ocean-900/80">
+              <p data-rv-reveal className="mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-ocean-900/80">
                 {professional.review.excerpt.join(" ")}
               </p>
-              <figcaption className="mt-auto flex flex-wrap items-end justify-between gap-6 pt-10 text-sm">
+              <figcaption data-rv-reveal className="mt-auto flex flex-wrap items-end justify-between gap-6 pt-10 text-sm">
                 <span>
                   <span className="block font-medium">
                     {professional.review.reviewer} for {professional.review.outlet}
@@ -93,6 +99,7 @@ export default function ReviewsPage() {
                   href={p.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-rv-press
                   className="group relative flex flex-1 flex-col overflow-hidden rounded-[2rem] bg-ocean-900 p-8 text-white shadow-[0_40px_80px_-50px_rgba(14,58,92,0.8)] md:p-10"
                 >
                   <span
@@ -120,7 +127,7 @@ export default function ReviewsPage() {
                 </a>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -129,16 +136,12 @@ export default function ReviewsPage() {
         <div className="container-x">
           <SectionLabel>Featured review</SectionLabel>
           <figure className="mt-10 max-w-5xl">
-            <span aria-hidden="true" className="display block text-[6rem] leading-[0.6] text-sky-500/40">
+            <span data-rv-drift aria-hidden="true" className="display block text-[6rem] leading-[0.6] text-sky-500/40">
               &ldquo;
             </span>
-            <SplitHeading
-              as="p"
-              by="words"
-              className="mt-2 text-[clamp(1.6rem,3.2vw,2.8rem)] font-light leading-[1.2] tracking-[-0.01em] text-balance"
-            >
+            <p data-rv-words className="mt-2 text-[clamp(1.6rem,3.2vw,2.8rem)] font-light leading-[1.2] tracking-[-0.01em] text-balance">
               {featured.quote}
-            </SplitHeading>
+            </p>
             <Reveal>
               <figcaption className="mt-8 flex items-center gap-4 text-sm">
                 <span className="h-px w-10 bg-ocean-900/30" />
@@ -169,7 +172,7 @@ export default function ReviewsPage() {
           <SplitHeading className="mt-8 text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]">
             Five stars, in their words.
           </SplitHeading>
-          <Reveal stagger={0.08} as="ul" className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul data-rv-grid className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {others.map((r) => (
               <li key={r.slug}>
                 <Link
@@ -198,9 +201,10 @@ export default function ReviewsPage() {
                 </Link>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
       </section>
+      </ReviewsMotion>
 
       <FinalCta />
     </>
