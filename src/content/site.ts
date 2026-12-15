@@ -29,6 +29,7 @@ export const site = {
 export const nav = [
   { label: "The Book", href: "/book" },
   { label: "About Don", href: "/about" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Media", href: "/media" },
   { label: "Contact", href: "/contact" },
 ] as const;
