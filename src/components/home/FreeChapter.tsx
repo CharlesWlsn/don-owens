@@ -4,7 +4,7 @@ import { Book3D } from "@/components/ui/Book3D";
 import { SubscribeForm } from "@/components/ui/SubscribeForm";
 import { freeChapter } from "@/content/site";
 
-export function FreeChapter({ index = "06" }: { index?: string | null }) {
+export function FreeChapter({ index = null }: { index?: string | null }) {
   return (
     <section
       id="free-chapter"

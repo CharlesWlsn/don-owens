@@ -42,9 +42,30 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // New route: jump to top. (The page transition re-measures triggers.)
+  // New route: jump to top, or to the #hash target when the link has one
+  // (e.g. /book#free-chapter). Pins set up after the page transition can move
+  // the target, so jump again once on the next ScrollTrigger refresh.
   useEffect(() => {
-    lenis?.scrollTo(0, { immediate: true, force: true });
+    if (!lenis) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (!target) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+      return;
+    }
+    // No offset: Lenis already honors the target's scroll-margin-top (scroll-mt-24).
+    const jump = () => lenis.scrollTo(target, { immediate: true, force: true });
+    const settle = () => {
+      jump();
+      ScrollTrigger.removeEventListener("refresh", settle);
+    };
+    jump();
+    ScrollTrigger.addEventListener("refresh", settle);
+    const stop = setTimeout(() => ScrollTrigger.removeEventListener("refresh", settle), 4000);
+    return () => {
+      clearTimeout(stop);
+      ScrollTrigger.removeEventListener("refresh", settle);
+    };
   }, [pathname, lenis]);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;

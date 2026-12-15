@@ -24,7 +24,7 @@ npm run build        # every page prerenders static except /api/subscribe
 ## Where things live
 
 - `src/content/site.ts`: **all copy, links, stats, reviews.** Placeholders are tagged `TODO(content)`. Never invent statistics: every stat needs a `source` and a `sourceUrl`.
-- `src/components/home/*`: home sections in page order (Hero → Problem → Turn → InsideBook → AuthorTeaser → Praise → FreeChapter → FinalCta).
+- `src/components/home/*`: home sections in page order (Hero → Problem → Turn → InsideBook → AuthorTeaser → Praise → FinalCta). `FreeChapter` lives here too but is used on /book and /contact only.
 - `src/components/ui/*`: shared UI (Book3D, Nav, Footer, Button, SubscribeForm, PageHeader, Accordion, Timeline).
 - `src/components/motion/*`: Reveal, SplitHeading, Counter, Parallax, Marquee, SmoothScroll (Lenis).
 - `src/lib/gsap.ts`: plugin registration and the `MQ` media queries. `src/lib/schedule.ts`: `useDeferredGSAP`.

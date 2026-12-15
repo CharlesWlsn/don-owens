@@ -1,6 +1,5 @@
 import { AuthorTeaser } from "@/components/home/AuthorTeaser";
 import { FinalCta } from "@/components/home/FinalCta";
-import { FreeChapter } from "@/components/home/FreeChapter";
 import { Hero } from "@/components/home/Hero";
 import { InsideBook } from "@/components/home/InsideBook";
 import { Praise } from "@/components/home/Praise";
@@ -18,7 +17,6 @@ export default function Home() {
       <InsideBook />
       <AuthorTeaser />
       <Praise />
-      <FreeChapter />
       <FinalCta />
     </>
   );

@@ -195,7 +195,7 @@ export function Hero() {
                 An engineer and lawyer&apos;s practical plan for the race against climate change,
                 starting with the fuel we already burn.
               </p>
-              <Button href="#free-chapter" variant="ocean" className="mt-7" size="lg">
+              <Button href="/book#free-chapter" variant="ocean" className="mt-7" size="lg">
                 Read chapter one free
               </Button>
             </div>
@@ -211,7 +211,7 @@ export function Hero() {
               <Button href={book.amazon.primary} className="w-full max-w-[20rem]" size="lg">
                 Buy on Amazon
               </Button>
-              <Button href="#free-chapter" variant="light" className="w-full max-w-[20rem]" size="lg">
+              <Button href="/book#free-chapter" variant="light" className="w-full max-w-[20rem]" size="lg">
                 Read chapter one free
               </Button>
             </div>
