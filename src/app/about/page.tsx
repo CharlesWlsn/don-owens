@@ -62,8 +62,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section data-theme="light" className="bg-sky-100 py-24 text-ocean-900 md:py-36">
+      {/* Timeline (entries slide in from the right, so clip the x-overflow) */}
+      <section data-theme="light" className="overflow-x-clip bg-sky-100 py-24 text-ocean-900 md:py-36">
         <div className="container-x grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <SectionLabel>The path</SectionLabel>
