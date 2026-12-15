@@ -339,6 +339,34 @@ export const praise = {
   ] satisfies Review[],
 };
 
+/**
+ * Professional coverage on /reviews. `review` is an independent, rated review; quotes are verbatim.
+ * `press` items are features (e.g. press releases), shown with their headline only, never as praise.
+ */
+export const professional = {
+  review: {
+    outlet: "Readers' Favorite",
+    reviewer: "Luwi Nyakansaila",
+    rating: 5,
+    date: "2026-08-26",
+    href: "https://readersfavorite.com/book-review/burn-fuel-better",
+    pull: "This is a wonderful read that empowers us to actively preserve the planet and achieve the clean and green world that we all hope for.",
+    excerpt: [
+      "Burn Fuel Better not only gives a practical guide on how we can tackle the climate crisis, but it also gives hope to anyone who feels like the world is doomed due to global warming.",
+      "Don Owens does a great job of explaining where we are failing, but also praises the successes we have made in trying to solve this problem.",
+    ],
+  },
+  press: [
+    {
+      outlet: "Motive Post",
+      kind: "Press release via Pinion Newswire",
+      headline: "Burn Fuel Better: A Practical Path from Climate Anxiety to Climate Action",
+      date: "2026-06-26",
+      href: "https://motivepost.com/2026/06/26/burn-fuel-better-a-practical-path-from-climate-anxiety-to-climate-action/",
+    },
+  ],
+};
+
 export const getReview = (slug: string) => praise.reviews.find((r) => r.slug === slug);
 
 /** Format a review's ISO date the way the reviewer saw it, e.g. "June 17, 2026". */
