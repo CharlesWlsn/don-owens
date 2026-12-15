@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { Book3D } from "@/components/ui/Book3D";
 import { Button } from "@/components/ui/Button";
 import { book } from "@/content/site";
@@ -104,6 +105,7 @@ export function Hero() {
       {/* Sky */}
       <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden bg-sky-300">
         <div data-sky className="absolute -inset-[6%] bg-[url(/textures/sky.webp)] bg-cover bg-center" />
+        <Atmosphere kind="clouds" />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-white/60 via-white/10 to-transparent" />
       </div>
 
@@ -114,6 +116,8 @@ export function Hero() {
         style={{ clipPath: "inset(0 calc(100% - var(--split)) 0 0)" }}
       >
         <div data-smoke className="absolute -inset-[6%] bg-[url(/textures/smoke.webp)] bg-cover bg-center" />
+        {/* Drifts toward the divider, so smog and clouds meet at the seam. */}
+        <Atmosphere kind="smoke" reverse />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-smog-900" />
       </div>
 

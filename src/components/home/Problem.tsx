@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { Counter } from "@/components/motion/Counter";
 import { Parallax } from "@/components/motion/Parallax";
 import { stats } from "@/content/site";
@@ -68,6 +69,7 @@ export function Problem() {
           className="size-full bg-[url(/textures/smoke.webp)] bg-cover bg-center opacity-70"
         />
       </Parallax>
+      <Atmosphere kind="smoke" className="-z-10" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-smog-900 via-smog-950/30 to-smog-950"

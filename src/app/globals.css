@@ -164,6 +164,96 @@ html.lenis body {
   }
 }
 
+/*
+ * Atmosphere: drifting smoke / clouds (components/motion/Atmosphere.tsx).
+ * Each sprite is a 2:1 tile that wraps horizontally. A layer is two tiles
+ * wide; sliding it by -50% lands exactly where it started, so the loop has
+ * no seam. Tile width tracks the section height (keeps the 2:1 aspect) but
+ * never drops below the section width, so the strip always covers it.
+ */
+.atmo {
+  container-type: size;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+/* Sprites only download once the page has loaded (class set in layout.tsx). */
+.atmo-ready .atmo {
+  opacity: 1;
+}
+.atmo-ready .atmo-layer {
+  background-image: var(--sprite);
+}
+.atmo-layer {
+  --tile: max(200cqh, 100cqw);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--tile) * 2);
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  animation: atmo-drift var(--drift, 80s) linear infinite;
+  animation-direction: var(--dir, normal);
+}
+.atmo[data-reverse] {
+  --dir: reverse;
+}
+.atmo-layer[data-layer="back"] {
+  animation-delay: var(--offset, -20s);
+}
+
+[data-atmo="smoke"] [data-layer="back"] {
+  --drift: 95s;
+  --sprite: url("/textures/smoke-b.webp");
+  opacity: 0.4;
+}
+[data-atmo="smoke"] [data-layer="front"] {
+  --drift: 55s;
+  --sprite: url("/textures/smoke-a.webp");
+  /* Overscan so the billow never exposes the strip's top or bottom edge. */
+  top: -4%;
+  height: 108%;
+  /* Smoke billows: a slow rise-and-settle on top of the drift. */
+  animation:
+    atmo-drift var(--drift) linear infinite var(--dir, normal),
+    atmo-billow 13s ease-in-out infinite alternate;
+}
+[data-atmo="clouds"] [data-layer="back"] {
+  --drift: 150s;
+  --sprite: url("/textures/cloud-b.webp");
+  opacity: 0.55;
+}
+[data-atmo="clouds"] [data-layer="front"] {
+  --drift: 85s;
+  --sprite: url("/textures/cloud-a.webp");
+  opacity: 0.85;
+}
+
+@keyframes atmo-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes atmo-billow {
+  from {
+    translate: 0 2%;
+    opacity: 0.35;
+  }
+  to {
+    translate: 0 -3%;
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atmo-layer,
+  [data-atmo] [data-layer] {
+    animation: none;
+  }
+}
+
 /* Hero split position = intro reveal + scroll takeover. */
 [data-hero] {
   --intro: 50%;

@@ -60,7 +60,9 @@ export const viewport: Viewport = {
 
 // Runs before paint: marks that JS + motion are available so the hero can
 // start hidden and choreograph itself in, without hiding content otherwise.
-const introScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-intro','js-motion')}}catch(e){}`;
+// After load it adds `atmo-ready`, which lets the drifting smoke/cloud sprites
+// download without competing with the cover image for LCP.
+const introScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-intro','js-motion')}}catch(e){}addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){document.documentElement.classList.add('atmo-ready')})});`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

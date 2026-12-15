@@ -1,3 +1,4 @@
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -15,6 +16,7 @@ export function FinalCta() {
     >
       <Parallax speed={16} className="absolute inset-x-0 -top-[15%] -z-10 h-[130%]">
         <div aria-hidden="true" className="size-full bg-[url(/textures/sky.webp)] bg-cover bg-center" />
+        <Atmosphere kind="clouds" />
       </Parallax>
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-white/70 to-transparent" />
 

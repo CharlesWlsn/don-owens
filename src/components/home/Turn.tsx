@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { gsap, MQ, SplitText} from "@/lib/gsap";
 import { useDeferredGSAP } from "@/lib/schedule";
 
@@ -86,8 +87,12 @@ export function Turn() {
       {/* Animated layers (only visible when pinned) */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 hidden group-data-[animated=true]/turn:block">
         <div data-turn-bg className="absolute inset-0 bg-smog-950" />
-        <div data-turn-smoke className="absolute -inset-[5%] bg-[url(/textures/smoke.webp)] bg-cover bg-center" />
-        <div data-turn-sky className="absolute inset-0 invisible bg-[url(/textures/sky.webp)] bg-cover bg-center" />
+        <div data-turn-smoke className="absolute -inset-[5%] bg-[url(/textures/smoke.webp)] bg-cover bg-center">
+          <Atmosphere kind="smoke" />
+        </div>
+        <div data-turn-sky className="absolute inset-0 invisible bg-[url(/textures/sky.webp)] bg-cover bg-center">
+          <Atmosphere kind="clouds" />
+        </div>
         <div
           data-turn-sun
           className="invisible absolute left-1/2 top-1/2 size-[140vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.55)_22%,rgba(230,242,249,0)_55%)]"
