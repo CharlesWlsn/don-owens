@@ -186,7 +186,8 @@ export const author = {
     "Don Owens is an engineer, patent holder, and attorney who has spent his career turning technical ideas into real-world results. Burn Fuel Better is his practical, hopeful answer to climate paralysis.",
   // TODO(content): official long bio
   bioLong: [
-    "Don Owens started his career as an engineer, solving the kind of stubborn, physical problems that don't care about headlines. His inventions led to patents of his own, and to a front-row view of how hard it is for good technology to reach the market.",
+    "Don Owens is a leading expert in hydrogen-related engine and energy technologies.",
+    "The author of the book, Burn Fuel Better, Mr. Owens has dedicated the past decade to creating a customized hydrogen solution that is now broadly applicable – the LeefH2. Mr. Owens owns 19 patents and has personally tested and verified his technology in laboratories approved by the U.S. Environmental Protection Agency.",
     "That view sent him to law school. As a lawyer, Don learned how regulation, intellectual property, and incentives decide which innovations scale and which quietly disappear. Few people can read both an engineering drawing and a statute. Don built his career on doing both.",
     "Burn Fuel Better brings those worlds together. It's written for anyone who has felt helpless about climate change and is ready to trade dread for a practical plan.",
   ],
