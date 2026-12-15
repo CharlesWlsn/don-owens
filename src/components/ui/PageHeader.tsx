@@ -1,3 +1,4 @@
+import { Atmosphere } from "@/components/motion/Atmosphere";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 
@@ -8,12 +9,15 @@ export function PageHeader({
   lead,
   children,
   aside,
+  drift = false,
 }: {
   eyebrow: string;
   title: string;
   lead?: string;
   children?: React.ReactNode;
   aside?: React.ReactNode;
+  /** Add the drifting smoke layer over the static texture. */
+  drift?: boolean;
 }) {
   return (
     <section
@@ -24,6 +28,7 @@ export function PageHeader({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[url(/textures/smoke.webp)] bg-cover bg-center opacity-80"
       />
+      {drift && <Atmosphere kind="smoke" className="-z-10" />}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-black/30 via-transparent to-smog-950"
