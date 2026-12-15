@@ -19,7 +19,6 @@ export default function MediaPage() {
         eyebrow="Media & press"
         title="Press kit"
         lead="Everything you need to feature Don Owens and Burn Fuel Better: talking points, interview questions, and a direct line to our media contact."
-        drift
       >
         <Button href={`mailto:${site.email.media}`} size="lg">
           Email media contact

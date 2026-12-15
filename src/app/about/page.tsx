@@ -19,7 +19,6 @@ export default function AboutPage() {
         eyebrow="About the author"
         title={author.formalName}
         lead={author.credential}
-        drift
         aside={
           <div className="mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] md:ml-auto md:mr-0">
             <AuthorPortrait className="aspect-[4/5] w-full" priority />
