@@ -49,9 +49,12 @@ export default function AboutPage() {
               <Reveal key={i}>
                 <p
                   className={
-                    i === 0
-                      ? "text-[1.35rem] font-light leading-[1.5] md:text-[1.6rem]"
-                      : "text-[1.08rem] leading-relaxed text-ocean-900/75"
+                    // Justified; hyphenation keeps narrow (mobile) lines from opening wide gaps.
+                    `text-justify hyphens-auto ${
+                      i === 0
+                        ? "text-[1.35rem] font-light leading-[1.5] md:text-[1.6rem]"
+                        : "text-[1.08rem] leading-relaxed text-ocean-900/75"
+                    }`
                   }
                 >
                   {p}
