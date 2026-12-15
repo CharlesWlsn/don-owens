@@ -79,10 +79,12 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-x relative">
+      {/* Sized in container units: the text is ~12.3em wide, so 6.7cqw fills ~83% of the
+          box at every width. (vw sizing outgrew the 88rem cap, and bg-clip-text hid the overflow.) */}
+      <div className="container-x relative [container-type:inline-size]">
         <p
           aria-hidden="true"
-          className="display select-none whitespace-nowrap bg-gradient-to-b from-white/16 to-white/0 bg-clip-text pb-4 text-center text-[6.1vw] leading-[0.9] text-transparent"
+          className="display select-none whitespace-nowrap bg-gradient-to-b from-white/16 to-white/0 bg-clip-text pb-4 text-center text-[6.7cqw] leading-[0.9] text-transparent"
         >
           Burn Fuel Better
         </p>
