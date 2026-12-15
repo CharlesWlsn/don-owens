@@ -113,7 +113,7 @@ export function InsideBook() {
                 />
                 <span
                   aria-hidden="true"
-                  className="display relative text-[5.5rem] font-extralight text-transparent [-webkit-text-stroke:1px_rgba(14,58,92,0.3)]"
+                  className="display relative text-[5.5rem] font-extralight text-transparent [-webkit-text-stroke:1px_#406783]"
                 >
                   {t.n}
                 </span>
