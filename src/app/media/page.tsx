@@ -4,6 +4,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { PageHeader, SectionLabel } from "@/components/ui/PageHeader";
+import { VideoGallery } from "@/components/ui/VideoGallery";
 import { media, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default function MediaPage() {
           <SplitHeading className="mt-8 text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]">
             Interviews & appearances
           </SplitHeading>
+          <VideoGallery videos={media.videos} />
           {media.appearances.length ? (
             <ul className="mt-12 border-t border-ocean-900/10">
               {media.appearances.map((a) => (
@@ -81,7 +83,7 @@ export default function MediaPage() {
                 </li>
               ))}
             </ul>
-          ) : (
+          ) : media.videos.length ? null : (
             <Reveal className="mt-12 rounded-[1.75rem] bg-white/70 p-10 text-center ring-1 ring-ocean-900/8">
               <p className="text-lg font-light">Podcast episodes, interviews, and features will appear here.</p>
               <p className="mt-2 text-sm text-ocean-900/70">

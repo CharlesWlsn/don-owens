@@ -253,6 +253,18 @@ export const freeChapter = {
 
 /** Media kit. TODO(content): real files and appearances. */
 export const media = {
+  /** Interviews and features on YouTube, shown as a 3×3 gallery on /media. */
+  videos: [
+    { id: "QUczz0RGlqc", title: "Don Owens Burn Fuel Better | Official Book Trailer", channel: "Inks & Bindings" },
+    { id: "Gptp_PmXjiA", title: "The Spotlight Network on Burn Fuel Better by Don Owens", channel: "The Spotlight Network" },
+    { id: "38kKbf-rdU0", title: "Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change by Don Owens", channel: "Inks & Bindings" },
+    { id: "IYqlgTolpww", title: "Don Owens on Black Carbon and the Fight Against Climate Change", channel: "Mission Matters Innovation with Adam Torres" },
+    { id: "URv6a_JgarE", title: "Don Owens - Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change.", channel: "TWIAtv" },
+    { id: "Hi-O8IDToZE", title: "Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change by Don Owens", channel: "Chris Voss" },
+    { id: "AIhlWzGBZgU", title: "Nothing Like a Good Book E81: Donald Owens", channel: "Mark Bishop Media" },
+    { id: "mLlVh7JRMqo", title: "Don Owens - Patent Ownership | Lawyer | Climate Change S:1 Ep:44", channel: "RISE Urban Nation" },
+    { id: "3HPV_Wxct7w", title: "Climate Advocacy w/ Don Owens, CEO @ HNO Green Fuels", channel: "Plan B Success" },
+  ],
   topics: [
     "Why climate messaging leaves people paralyzed, and how to fix it",
     "The case for burning fuel better while the energy transition scales",
