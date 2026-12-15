@@ -32,7 +32,7 @@ export function Praise() {
       <Atmosphere kind="clouds" tone="pale" reverse className="-z-10" />
       <div className="container-x">
         <div className="flex items-center gap-4">
-          <span className="eyebrow text-sky-600">05</span>
+          <span className="eyebrow text-ocean-700">05</span>
           <span className="h-px w-10 bg-sky-600/40" />
           <h2 id="praise-title" className="eyebrow text-ocean-700">
             Praise
@@ -54,7 +54,7 @@ export function Praise() {
               <span className="h-px w-10 bg-ocean-900/30" />
               <span className="text-sm">
                 <span className="font-medium">{praise.featured.name}</span>
-                <span className="text-ocean-900/70"> · {praise.featured.role}</span>
+                <span className="text-ocean-900/80"> · {praise.featured.role}</span>
               </span>
             </figcaption>
           </Reveal>

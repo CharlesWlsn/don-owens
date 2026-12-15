@@ -58,7 +58,7 @@ export function AuthorTeaser() {
 
         <div className="md:col-span-6 md:col-start-7">
           <div className="flex items-center gap-4">
-            <span className="eyebrow text-sky-600">04</span>
+            <span className="eyebrow text-ocean-700">04</span>
             <span className="h-px w-10 bg-sky-600/40" />
             <span className="eyebrow text-ocean-700">The author</span>
           </div>
@@ -69,14 +69,14 @@ export function AuthorTeaser() {
             Engineer. Inventor. Lawyer. Now, an optimist with a plan.
           </SplitHeading>
           <Reveal>
-            <p className="mt-8 max-w-xl text-[1.08rem] leading-relaxed text-ocean-900/75">{author.bioShort}</p>
+            <p className="mt-8 max-w-xl text-[1.08rem] leading-relaxed text-ocean-900/80">{author.bioShort}</p>
           </Reveal>
 
           <Reveal stagger={0.1} className="mt-12 grid grid-cols-3 gap-6 border-t border-ocean-900/10 pt-8">
             {author.highlights.map((h) => (
               <div key={h.value}>
                 <p className="display text-[clamp(0.85rem,1.4vw,1.1rem)] text-ocean-900">{h.value}</p>
-                <p className="mt-2 text-sm leading-snug text-ocean-900/70">{h.label}</p>
+                <p className="mt-2 text-sm leading-snug text-ocean-900/80">{h.label}</p>
               </div>
             ))}
           </Reveal>

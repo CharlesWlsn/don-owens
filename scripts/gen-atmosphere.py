@@ -81,8 +81,10 @@ for name, seed, bands in [
 
 # Pale clouds: same puffs, lit from above. Pixels with more cloud above them
 # fall into shade, which gives each puff an edge on near-white backgrounds.
+# The darkest composite stays above luminance 0.65, which keeps the text in
+# those sections (ocean-900/80, ocean-700 eyebrows) at WCAG AA.
 WHITE = np.array([255, 255, 255], np.float32)
-SHADE = np.array([214, 247, 255], np.float32)
+SHADE = np.array([178, 204, 224], np.float32)
 for name, seed, bands in [
     ("cloud-pale-a", 5, [(0.3, 0.22), (0.75, 0.2)]),
     ("cloud-pale-b", 17, [(0.5, 0.3)]),
