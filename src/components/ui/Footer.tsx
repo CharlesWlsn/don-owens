@@ -79,14 +79,9 @@ export function Footer() {
         </p>
       </div>
 
-      <div className="container-x relative flex flex-col gap-3 border-t border-white/10 py-8 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-x relative border-t border-white/10 py-8 text-xs text-white/60">
         <p>
-          © {COPYRIGHT_YEAR} {site.author}. All rights reserved.
-        </p>
-        <p>
-          <a href={`mailto:${site.email.general}`} className="transition-colors hover:text-white">
-            {site.email.general}
-          </a>
+          © {COPYRIGHT_YEAR} {site.author}. Powered by Inks and Bindings | RR
         </p>
       </div>
     </footer>
