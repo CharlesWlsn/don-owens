@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FreeChapter } from "@/components/home/FreeChapter";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -158,8 +157,6 @@ export default function BookPage() {
           </Reveal>
         </div>
       </section>
-
-      <FreeChapter index={null} />
     </>
   );
 }
