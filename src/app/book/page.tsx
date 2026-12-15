@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FreeChapter } from "@/components/home/FreeChapter";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/motion/Reveal";
@@ -137,25 +138,22 @@ export default function BookPage() {
         <div className="container-x">
           <SectionLabel>What readers say</SectionLabel>
           <Reveal stagger={0.08} className="mt-12 columns-1 gap-5 md:columns-2 lg:columns-3 [&>*]:mb-5">
-            {[praise.featured, ...praise.quotes].map((q) => (
-              <figure key={q.quote} className="break-inside-avoid rounded-3xl bg-white p-8 ring-1 ring-ocean-900/8">
-                <blockquote className="text-[1.08rem] leading-relaxed">&ldquo;{q.quote}&rdquo;</blockquote>
-                <figcaption className="mt-6 text-sm text-ocean-900/70">
-                  {"href" in q ? (
-                    <a
-                      href={q.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-ocean-900 underline decoration-ocean-900/30 underline-offset-4 transition-colors hover:decoration-ocean-900"
-                    >
-                      {q.name}
-                    </a>
-                  ) : (
-                    <span className="font-medium text-ocean-900">{q.name}</span>
-                  )}
-                  {"role" in q && <> · {q.role}</>}
-                </figcaption>
-              </figure>
+            {praise.reviews.map((r) => (
+              <Link
+                key={r.slug}
+                href={`/reviews/${r.slug}`}
+                className="group block break-inside-avoid rounded-3xl bg-white p-8 ring-1 ring-ocean-900/8 transition-[box-shadow] duration-500 hover:shadow-[0_20px_50px_-25px_rgba(14,58,92,0.5)]"
+              >
+                <span className="block text-[1.08rem] leading-relaxed underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ocean-900/40">
+                  &ldquo;{r.title}&rdquo;
+                </span>
+                <span className="mt-6 flex items-center gap-3 text-sm">
+                  <span role="img" aria-label="5 out of 5 stars" className="flex gap-0.5 text-sky-500">
+                    {"★★★★★"}
+                  </span>
+                  <span className="font-medium text-ocean-900">{r.name}</span>
+                </span>
+              </Link>
             ))}
           </Reveal>
         </div>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { TextLink } from "@/components/ui/Button";
 import { PageHeader, SectionLabel } from "@/components/ui/PageHeader";
-import { book, praise } from "@/content/site";
+import { book, praise, reviewDate } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Reviews",
@@ -20,7 +22,8 @@ function Stars() {
 }
 
 export default function ReviewsPage() {
-  const { featured, quotes } = praise;
+  const { featured } = praise;
+  const others = praise.reviews.filter((r) => r.slug !== featured.slug);
   return (
     <>
       <PageHeader
@@ -59,6 +62,9 @@ export default function ReviewsPage() {
                   <span className="text-ocean-900/80"> · {featured.role}</span>
                 </span>
               </figcaption>
+              <TextLink href={`/reviews/${featured.slug}`} className="mt-6 text-sm text-ocean-900">
+                Read the full review
+              </TextLink>
             </Reveal>
           </figure>
         </div>
@@ -71,18 +77,28 @@ export default function ReviewsPage() {
           <SplitHeading className="mt-8 text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]">
             Five stars, in their words.
           </SplitHeading>
-          <Reveal stagger={0.08} as="ul" className="mt-12 grid gap-5 md:grid-cols-2">
-            {quotes.map((q) => (
-              <li key={q.quote}>
-                <figure className="flex h-full flex-col justify-between rounded-[1.75rem] bg-white p-8 ring-1 ring-ocean-900/8 md:p-10">
-                  <blockquote className="text-[clamp(1.2rem,2vw,1.5rem)] font-light leading-snug">
-                    &ldquo;{q.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-8 flex items-center gap-3 text-sm">
-                    <Stars />
-                    <span className="text-ocean-900/80">{q.name}</span>
-                  </figcaption>
-                </figure>
+          <Reveal stagger={0.08} as="ul" className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {others.map((r) => (
+              <li key={r.slug}>
+                <Link
+                  href={`/reviews/${r.slug}`}
+                  className="group flex h-full flex-col rounded-[1.75rem] bg-white p-8 ring-1 ring-ocean-900/8 transition-[box-shadow] duration-500 hover:shadow-[0_24px_60px_-30px_rgba(14,58,92,0.55)]"
+                >
+                  <Stars />
+                  <span className="mt-5 block text-[1.3rem] font-light leading-snug">&ldquo;{r.title}&rdquo;</span>
+                  <span className="mt-4 line-clamp-3 block text-[0.98rem] leading-relaxed text-ocean-900/80">
+                    {r.body[0]}
+                  </span>
+                  <span className="mt-auto flex items-end justify-between gap-4 pt-8 text-sm">
+                    <span>
+                      <span className="block font-medium">{r.name}</span>
+                      <span className="block text-ocean-900/80">{reviewDate(r.date)}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-2 font-medium underline decoration-ocean-900/30 underline-offset-4 transition-colors group-hover:decoration-ocean-900">
+                      Read review
+                    </span>
+                  </span>
+                </Link>
               </li>
             ))}
           </Reveal>

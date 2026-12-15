@@ -1,34 +1,38 @@
+import Link from "next/link";
 import { Atmosphere } from "@/components/motion/Atmosphere";
 import { Marquee } from "@/components/motion/Marquee";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { praise } from "@/content/site";
-
-type Review = (typeof praise.quotes)[number];
+import { TextLink } from "@/components/ui/Button";
+import { getReview, praise, type Review } from "@/content/site";
 
 /** `copy`: a visual repeat for the loop, hidden from screen readers and keyboard focus. */
-function QuoteCard({ quote, name, copy = false }: Review & { copy?: boolean }) {
+function QuoteCard({ review, copy = false }: { review: Review; copy?: boolean }) {
   return (
-    <figure
+    <Link
+      href={`/reviews/${review.slug}`}
       aria-hidden={copy || undefined}
       inert={copy}
-      className="flex w-[22rem] shrink-0 flex-col justify-between rounded-3xl bg-white p-7 ring-1 ring-ocean-900/8 md:w-[26rem]"
+      className="group flex w-[22rem] shrink-0 flex-col justify-between rounded-3xl bg-white p-7 ring-1 ring-ocean-900/8 transition-[box-shadow] duration-500 hover:shadow-[0_20px_50px_-25px_rgba(14,58,92,0.5)] md:w-[26rem]"
     >
-      <blockquote className="text-[1.05rem] leading-relaxed text-ocean-900">&ldquo;{quote}&rdquo;</blockquote>
-      <figcaption className="mt-6 flex items-center gap-3 text-sm">
+      <span className="block text-[1.05rem] leading-relaxed text-ocean-900 underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ocean-900/40">
+        &ldquo;{review.title}&rdquo;
+      </span>
+      <span className="mt-6 flex items-center gap-3 text-sm">
         <span role="img" aria-label="5 out of 5 stars" className="flex gap-0.5 text-sky-500">
           {"★★★★★"}
         </span>
-        <span className="text-ocean-900/70">{name}</span>
-      </figcaption>
-    </figure>
+        <span className="text-ocean-900/70">{review.name}</span>
+      </span>
+    </Link>
   );
 }
 
-// Both rows loop every review; the second starts halfway through so the rows never line up.
-// Screen readers get the reviews once, from the first pass of the top row.
-const rowA = praise.quotes;
-const rowB = [...praise.quotes.slice(2), ...praise.quotes.slice(0, 2)];
+// Both rows loop every carousel review; the second starts halfway through so the rows never line up.
+// Screen readers and keyboards get each review once, from the first pass of the top row.
+const rowA = praise.carousel.map((slug) => getReview(slug)!);
+const half = Math.floor(rowA.length / 2);
+const rowB = [...rowA.slice(half), ...rowA.slice(0, half)];
 
 export function Praise() {
   return (
@@ -73,6 +77,9 @@ export function Praise() {
                 <span className="text-ocean-900/80"> · {praise.featured.role}</span>
               </span>
             </figcaption>
+            <TextLink href={`/reviews/${praise.featured.slug}`} className="mt-6 text-sm text-ocean-900">
+              Read the full review
+            </TextLink>
           </Reveal>
         </figure>
       </div>
@@ -80,19 +87,19 @@ export function Praise() {
       <div className="mt-20 flex flex-col gap-5 md:mt-24">
         {/* Each row repeats its list once so one loop copy is wider than any screen. */}
         <Marquee duration={70}>
-          {rowA.map((q) => (
-            <QuoteCard key={q.quote} {...q} />
+          {rowA.map((r) => (
+            <QuoteCard key={r.slug} review={r} />
           ))}
-          {rowA.map((q) => (
-            <QuoteCard key={`${q.quote}-b`} {...q} copy />
+          {rowA.map((r) => (
+            <QuoteCard key={`${r.slug}-b`} review={r} copy />
           ))}
         </Marquee>
         <Marquee duration={80} reverse>
-          {rowB.map((q) => (
-            <QuoteCard key={q.quote} {...q} copy />
+          {rowB.map((r) => (
+            <QuoteCard key={r.slug} review={r} copy />
           ))}
-          {rowB.map((q) => (
-            <QuoteCard key={`${q.quote}-b`} {...q} copy />
+          {rowB.map((r) => (
+            <QuoteCard key={`${r.slug}-b`} review={r} copy />
           ))}
         </Marquee>
       </div>

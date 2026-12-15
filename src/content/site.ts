@@ -226,7 +226,23 @@ export const author = {
   ],
 } as const;
 
-/** Reader reviews. `quotes` are review headlines shown in the carousel. */
+export type Review = {
+  /** URL segment: /reviews/<slug>. */
+  slug: string;
+  name: string;
+  title: string;
+  /** ISO date the review was posted. */
+  date: string;
+  format: string;
+  verified: boolean;
+  /** Paragraphs, verbatim from the reviewer. */
+  body: string[];
+};
+
+/**
+ * Five-star reader reviews, each with its own page at /reviews/<slug>.
+ * `featured` is the pull quote on the home page; `carousel` picks the home page cards.
+ */
 export const praise = {
   featured: {
     quote:
@@ -235,14 +251,101 @@ export const praise = {
     role: "Amazon review",
     /** Reviewer's Amazon profile; the name links here. */
     href: "https://www.amazon.com/gp/profile/amzn1.account.AFXW3HV3MUC5AOKGQU32XDTTKOFA?ref=cm_cr_dp_d_bdcrb_top",
+    /** The full review this quote comes from. */
+    slug: "phil-bolos",
   },
-  quotes: [
-    { quote: "Great ideas with lots of evidence", name: "Phil Bolos" },
-    { quote: "A Practical Call to Rethink Our Impact on the Planet", name: "Amy K." },
-    { quote: "A Different Perspective on Climate Change", name: "Robin" },
-    { quote: "A way to understand fuel", name: "Candice B Wilcox" },
-  ],
-} as const;
+  carousel: ["phil-bolos", "amy-k", "robin", "candice-b-wilcox"],
+  reviews: [
+    {
+      slug: "ld",
+      name: "LD",
+      title: "Very Insightful and Encouraging",
+      date: "2026-06-17",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "\"Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change\" is an optimistic, thought-provoking book that discusses climate change and what we can do about it. Don Owens presents complex environmental issues in a clear language you can understand, making it a great fit for everyone to read. He discusses the impact of black carbon alongside CO₂ and argues that reducing particulate emissions could significantly help protect the planet, which makes total sense. What I especially liked was the focus on practical solutions and individual responsibility, rather than fear or blame. Owens has great ideas and technology insights that gave me hope that progress is possible through smarter energy use and cleaner fuel combustion. If we work together, we can make it happen.",
+      ],
+    },
+    {
+      slug: "piaras",
+      name: "Piaras",
+      title: "From Despair to Action: A Game-Changer for the Planet.",
+      date: "2026-06-05",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "Climate change has a way of sitting heavy on you — like a clock you can hear but can't stop. Most of us toggle between doomscrolling and deliberate ignorance just to get through the day. Burn Fuel Better feels like a hand on the shoulder saying: there's actually something we can do.",
+        "Don Owens doesn't traffic in despair. He zeroes in on black carbon with the kind of quiet precision that makes you lean forward in your seat — grounded in science, but never cold or clinical. There's a generosity to his thinking. He's not here to make you feel guilty; he's here to make you feel capable.",
+        "What lingers most is the intimacy of the solutions. No waiting on distant policy or moonshot technology — just the combustion engines already humming in the world around us, and the real, workable fixes available right now. It's the rare book that leaves you not just informed, but genuinely lit up. Highly recommended.",
+      ],
+    },
+    {
+      slug: "alireads",
+      name: "AliReads",
+      title: "Raises a very important issue and talks about it effectively",
+      date: "2026-06-29",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "Burn Fuel Better by Don Owens is a very informative book about actions, our climate, and how to be positive about climate change. The book explains how black carbon emissions from burning fuel are affecting our climate. Carbon emissions are often ignored, but they affect our surroundings, making it warmer. They are creating health problems and must be controlled. To address this issue, the author invented a device that uses hydrogen to reduce carbon emissions; the engine burns fuel better.",
+        "He addresses the rising concerns of today’s world and comes up with a solution to make things better. He gave us a very important lesson: if we strategize properly, we can take care of the environment and feel hopeful for our society, not helpless. The book is well written and proves beneficial for protecting our climate against carbon emissions.",
+      ],
+    },
+    {
+      slug: "phil-bolos",
+      name: "Phil Bolos",
+      title: "Great ideas with lots of evidence",
+      date: "2026-06-11",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change by Don Owens is an excellent look at current practices and the strategies which can be used to create a better tomorrow for future generations. Specifically the book focuses on types of modifications which can be done to engines that lower or even eliminate the amount of carbon emissions entering our atmosphere, and how those emissions are replaced with oxygen: one of the key components of life here on Earth. The author provides loads of research which support his claims and show evidence to convince even the most skeptical reader that their is a valid argument in these pages. The author also does a great job of showing us that we need to make changes right now if we are going to save Earth as we know it. The time for arguing in committees has come to an end, and the time for action has now begun.",
+      ],
+    },
+    {
+      slug: "amy-k",
+      name: "Amy K.",
+      title: "A Practical Call to Rethink Our Impact on the Planet",
+      date: "2026-06-09",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "Burn Fuel Better presents a direct and urgent look at the climate crisis, emphasizing the need for immediate action rather than long-term promises. Don Owens explores how current approaches may fall short and introduces practical, science-based solutions aimed at reducing harmful emissions like black carbon. Centered on an unexpected discovery in fuel efficiency, the book encourages readers to consider new ways of addressing environmental damage today, offering a hopeful path toward meaningful change through real-world application.",
+      ],
+    },
+    {
+      slug: "robin",
+      name: "Robin",
+      title: "A Different Perspective on Climate Change",
+      date: "2026-06-10",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "Climate change is one of those topics that can leave you feeling overwhelmed, so I appreciated how this book focuses on possible solutions instead of just telling us how bad things are. I wasn't familiar with the discussion around black carbon before reading this, and it definitely gave me something new to think about. What I liked most was the hopeful tone. Don Owens presents his ideas in a way that's easy to follow and encourages readers to believe that progress is still possible. Whether or not you agree with every point, it's hard not to appreciate a book that leaves you feeling a little more optimistic about the future.",
+      ],
+    },
+    {
+      slug: "candice-b-wilcox",
+      name: "Candice B Wilcox",
+      title: "A way to understand fuel",
+      date: "2026-07-23",
+      format: "Kindle",
+      verified: true,
+      body: [
+        "When you see a cover like this; with a globe and oil on it you wonder why the oil is covering the globe. This book, Burn Fuel better by Don Owens is a valuable book. In today's society fuel is a topic talked about in many circles. When I read that Black Carbon can have negative consequences to the environment I was curious. I was curious to see where and how this culprit was affecting the environment. This read has a lot of details in it which helps individuals understand the damage it has caused. I found this book to be valuable.",
+      ],
+    },
+  ] satisfies Review[],
+};
+
+export const getReview = (slug: string) => praise.reviews.find((r) => r.slug === slug);
+
+/** Format a review's ISO date the way the reviewer saw it, e.g. "June 17, 2026". */
+export const reviewDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`)
+  );
 
 export const freeChapter = {
   eyebrow: "Free chapter",
