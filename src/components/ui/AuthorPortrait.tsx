@@ -2,8 +2,8 @@ import Image from "next/image";
 import { author } from "@/content/site";
 
 /**
- * Don's portrait. Until real photos land in `author.portrait`, renders a
- * designed monogram card in the same smog-to-sky language as the cover.
+ * Don's portrait from `author.portrait`. If that is unset, renders a designed
+ * monogram card in the same smog-to-sky language as the cover.
  */
 export function AuthorPortrait({
   className = "",
@@ -30,7 +30,6 @@ export function AuthorPortrait({
     );
   }
 
-  // TODO(content): replace with Don's headshot by setting author.portrait in src/content/site.ts
   return (
     <div
       role="img"

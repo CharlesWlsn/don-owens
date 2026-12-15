@@ -175,8 +175,11 @@ export const stats = [
 
 export const author = {
   name: "Don Owens",
-  // TODO(content): real headshots. Drop files into /public/images and set the paths here.
-  portrait: null as null | { src: string; width: number; height: number },
+  portrait: { src: "/images/don-owens.png", width: 581, height: 640 } as null | {
+    src: string;
+    width: number;
+    height: number;
+  },
   credential: "Patent-owning engineer, lawyer, and climate change crusader",
   // TODO(content): official short bio
   bioShort:
