@@ -254,7 +254,7 @@ export const praise = {
     /** The full review this quote comes from. */
     slug: "phil-bolos",
   },
-  carousel: ["phil-bolos", "amy-k", "robin", "candice-b-wilcox"],
+  carousel: ["phil-bolos", "amy-k", "robin", "candice-b-wilcox", "ld", "piaras", "alireads"],
   reviews: [
     {
       slug: "ld",

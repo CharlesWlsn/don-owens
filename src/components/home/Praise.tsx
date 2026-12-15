@@ -85,21 +85,16 @@ export function Praise() {
       </div>
 
       <div className="mt-20 flex flex-col gap-5 md:mt-24">
-        {/* Each row repeats its list once so one loop copy is wider than any screen. */}
-        <Marquee duration={70}>
+        {/* Seven cards per pass already outrun a 2560px screen, so each row lists them once.
+            Durations keep the scroll speed at about one card every 8.75s / 10s. */}
+        <Marquee duration={61}>
           {rowA.map((r) => (
             <QuoteCard key={r.slug} review={r} />
           ))}
-          {rowA.map((r) => (
-            <QuoteCard key={`${r.slug}-b`} review={r} copy />
-          ))}
         </Marquee>
-        <Marquee duration={80} reverse>
+        <Marquee duration={70} reverse>
           {rowB.map((r) => (
             <QuoteCard key={r.slug} review={r} copy />
-          ))}
-          {rowB.map((r) => (
-            <QuoteCard key={`${r.slug}-b`} review={r} copy />
           ))}
         </Marquee>
       </div>
