@@ -18,21 +18,16 @@ export function Nav() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
 
   useEffect(() => {
     let frame = 0;
-    let lastY = window.scrollY;
     const probe = () => {
       frame = 0;
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 400 && y > lastY + 2);
-      if (y < lastY - 2) setHidden(false);
-      lastY = y;
       const header = headerRef.current;
       const probeY = header ? header.getBoundingClientRect().bottom - 24 : 48;
       const stack = document.elementsFromPoint(window.innerWidth / 2, probeY);
@@ -100,9 +95,7 @@ export function Nav() {
       <header
         ref={headerRef}
         data-theme={light ? "light" : "dark"}
-        className={`group/nav fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out-expo ${
-          hidden && !open ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className="group/nav fixed inset-x-0 top-0 z-50"
       >
         <div className="container-x pt-3 md:pt-4">
           <nav
