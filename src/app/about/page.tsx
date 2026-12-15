@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { AuthorPortrait } from "@/components/ui/AuthorPortrait";
-import { Book3D } from "@/components/ui/Book3D";
-import { Button } from "@/components/ui/Button";
 import { PageHeader, SectionLabel } from "@/components/ui/PageHeader";
 import { Timeline } from "@/components/ui/Timeline";
 import { author, book } from "@/content/site";
@@ -77,36 +75,6 @@ export default function AboutPage() {
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <Timeline items={author.timeline} />
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section data-theme="dark" className="relative isolate overflow-hidden bg-ocean-900 py-24 text-white md:py-32">
-        <div aria-hidden="true" className="absolute -left-40 top-0 -z-10 size-[40rem] rounded-full bg-sky-500/20 blur-[120px]" />
-        <div className="container-x grid items-center gap-14 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <SectionLabel tone="dark">Work with Don</SectionLabel>
-            <SplitHeading className="mt-8 text-[clamp(2.2rem,4.6vw,4rem)] font-light leading-[1.05] tracking-[-0.015em] text-balance">
-              Book Don for your podcast, panel, or event.
-            </SplitHeading>
-            <Reveal>
-              <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-white/75">
-                Clear, credible, and hopeful. Don speaks to engineers, executives, policymakers, and
-                general audiences.
-              </p>
-            </Reveal>
-            <Reveal className="mt-10 flex flex-wrap gap-3">
-              <Button href="/contact" size="lg">
-                Get in touch
-              </Button>
-              <Button href="/media" variant="outline-dark" size="lg">
-                Press kit
-              </Button>
-            </Reveal>
-          </div>
-          <div className="flex justify-center md:col-span-5">
-            <Book3D width="min(50vw, 240px)" rotate={-20} />
           </div>
         </div>
       </section>
