@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { book, nav, site } from "@/content/site";
+import { site } from "@/content/site";
 
 export function Footer() {
   return (
@@ -12,65 +11,9 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl"
       />
-      <div className="container-x relative py-20 md:py-24">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-3">
-          <div>
-            <p className="eyebrow text-white/60">Explore</p>
-            <ul className="mt-5 space-y-3 text-[0.95rem]">
-              <li>
-                <Link href="/" className="text-white/75 transition-colors hover:text-white">
-                  Home
-                </Link>
-              </li>
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-white/75 transition-colors hover:text-white">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow text-white/60">Get the book</p>
-            <ul className="mt-5 space-y-3 text-[0.95rem]">
-              {book.amazon.formats.map((f) => (
-                <li key={f.label}>
-                  <a
-                    href={f.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/75 transition-colors hover:text-white"
-                  >
-                    {f.label} on Amazon
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow text-white/60">Follow</p>
-            <ul className="mt-5 space-y-3 text-[0.95rem]">
-              {site.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/75 transition-colors hover:text-white"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
       {/* Sized in container units: the text is ~12.3em wide, so 6.7cqw fills ~83% of the
           box at every width. (vw sizing outgrew the 88rem cap, and bg-clip-text hid the overflow.) */}
-      <div className="container-x relative [container-type:inline-size]">
+      <div className="container-x relative pt-16 [container-type:inline-size] md:pt-20">
         <p
           aria-hidden="true"
           className="display select-none whitespace-nowrap bg-gradient-to-b from-white/16 to-white/0 bg-clip-text pb-4 text-center text-[6.7cqw] leading-[0.9] text-transparent"
@@ -79,7 +22,7 @@ export function Footer() {
         </p>
       </div>
 
-      <div className="container-x relative border-t border-white/10 py-8 text-xs text-white/60">
+      <div className="container-x relative border-t border-white/10 py-8 text-center text-xs text-white/60">
         <p>
           © {COPYRIGHT_YEAR} {site.author}. Powered by Inks and Bindings | RR
         </p>
