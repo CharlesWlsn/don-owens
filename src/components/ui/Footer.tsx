@@ -14,7 +14,8 @@ export function Footer() {
         className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl"
       />
       <div className="container-x relative grid gap-14 py-20 md:grid-cols-12 md:py-24">
-        <div className="md:col-span-5">
+        {/* Target of the hero's "Read chapter one free" buttons. */}
+        <div id="subscribe" className="scroll-mt-24 md:col-span-5">
           <p className="eyebrow text-sky-300">Stay in the loop</p>
           <p className="mt-5 max-w-md text-2xl leading-snug text-white/90 text-balance">
             Practical climate wins from Don, a few times a year. Plus Chapter One, free.

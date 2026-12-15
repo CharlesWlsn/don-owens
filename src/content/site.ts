@@ -347,10 +347,8 @@ export const reviewDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`)
   );
 
+/** Signup form copy (the footer's "Stay in the loop" form, which also sends Chapter One). */
 export const freeChapter = {
-  eyebrow: "Free chapter",
-  title: "Read the first chapter free",
-  body: "Get Chapter One delivered to your inbox, plus occasional notes from Don on practical climate wins. No spam, unsubscribe anytime.",
   cta: "Send me the chapter",
   success: "Check your inbox. Chapter One is on its way.",
 } as const;

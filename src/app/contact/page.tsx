@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { FreeChapter } from "@/components/home/FreeChapter";
 import { Reveal } from "@/components/motion/Reveal";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { ArrowUpRight, Mail } from "@/components/ui/Icons";
@@ -90,8 +89,6 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
-
-      <FreeChapter index={null} />
     </>
   );
 }

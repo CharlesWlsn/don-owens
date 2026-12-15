@@ -43,7 +43,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   }, []);
 
   // New route: jump to top, or to the #hash target when the link has one
-  // (e.g. /contact#free-chapter). Pins set up after the page transition can move
+  // (e.g. /reviews#anchor). Pins set up after the page transition can move
   // the target, so jump again once on the next ScrollTrigger refresh.
   useEffect(() => {
     if (!lenis) return;
