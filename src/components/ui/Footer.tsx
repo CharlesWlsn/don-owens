@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { book, nav, site } from "@/content/site";
-import { SubscribeForm } from "./SubscribeForm";
 
 export function Footer() {
   return (
@@ -13,19 +12,8 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl"
       />
-      <div className="container-x relative grid gap-14 py-20 md:grid-cols-12 md:py-24">
-        {/* Target of the hero's "Read chapter one free" buttons. */}
-        <div id="subscribe" className="scroll-mt-24 md:col-span-5">
-          <p className="eyebrow text-sky-300">Stay in the loop</p>
-          <p className="mt-5 max-w-md text-2xl leading-snug text-white/90 text-balance">
-            Practical climate wins from Don, a few times a year. Plus Chapter One, free.
-          </p>
-          <div className="mt-8 max-w-md">
-            <SubscribeForm compact cta="Subscribe" />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-10 md:col-span-6 md:col-start-7 md:grid-cols-3">
+      <div className="container-x relative py-20 md:py-24">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-3">
           <div>
             <p className="eyebrow text-white/60">Explore</p>
             <ul className="mt-5 space-y-3 text-[0.95rem]">

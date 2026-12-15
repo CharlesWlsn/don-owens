@@ -377,12 +377,6 @@ export const reviewDate = (iso: string) =>
     new Date(`${iso}T00:00:00Z`)
   );
 
-/** Signup form copy (the footer's "Stay in the loop" form, which also sends Chapter One). */
-export const freeChapter = {
-  cta: "Send me the chapter",
-  success: "Check your inbox. Chapter One is on its way.",
-} as const;
-
 /** Media kit. TODO(content): real files and appearances. */
 export const media = {
   /** Interviews and features on YouTube, shown as a 3×3 gallery on /media. */
