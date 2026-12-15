@@ -77,7 +77,7 @@ export function Problem() {
 
       <div className="container-x">
         <div className="flex items-center gap-4">
-          <span className="eyebrow text-steel-400">01</span>
+          <span className="eyebrow text-steel-300">01</span>
           <span className="h-px w-10 bg-steel-400/40" />
           <h2 id="problem-title" className="eyebrow text-steel-300">
             Helpless

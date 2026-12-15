@@ -70,7 +70,7 @@ export function InsideBook() {
       <div className="container-x grid gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <div className="flex items-center gap-4">
-            <span className="eyebrow text-sky-600">03</span>
+            <span className="eyebrow text-ocean-700">03</span>
             <span className="h-px w-10 bg-sky-600/40" />
             <span className="eyebrow text-ocean-700">Inside the book</span>
           </div>

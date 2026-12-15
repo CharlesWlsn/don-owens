@@ -33,7 +33,7 @@ export function FreeChapter({ index = "06" }: { index?: string | null }) {
 
         <div className="md:col-span-6 md:col-start-7">
           <div className="flex items-center gap-4">
-            {index && <span className="eyebrow text-sky-300">{index}</span>}
+            {index && <span className="eyebrow text-sky-200">{index}</span>}
             <span className="h-px w-10 bg-sky-300/40" />
             <span className="eyebrow text-sky-200">{freeChapter.eyebrow}</span>
           </div>
