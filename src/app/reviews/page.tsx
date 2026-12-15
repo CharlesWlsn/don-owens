@@ -82,14 +82,19 @@ export default function ReviewsPage() {
               <li key={r.slug}>
                 <Link
                   href={`/reviews/${r.slug}`}
-                  className="group flex h-full flex-col rounded-[1.75rem] bg-white p-8 ring-1 ring-ocean-900/8 transition-[box-shadow] duration-500 hover:shadow-[0_24px_60px_-30px_rgba(14,58,92,0.55)]"
+                  className="group flex h-full flex-col rounded-[1.5rem] bg-white p-7 ring-1 ring-ocean-900/8 transition-[box-shadow] duration-500 hover:shadow-[0_24px_60px_-30px_rgba(14,58,92,0.55)]"
                 >
                   <Stars />
-                  <span className="mt-5 block text-[1.3rem] font-light leading-snug">&ldquo;{r.title}&rdquo;</span>
-                  <span className="mt-4 line-clamp-3 block text-[0.98rem] leading-relaxed text-ocean-900/80">
-                    {r.body[0]}
+                  <span className="mt-4 block text-[1.2rem] font-light leading-snug">&ldquo;{r.title}&rdquo;</span>
+                  {/* Compact preview: the review runs on and fades to white; the full text is on its page. */}
+                  <span className="relative mt-3 block h-[7.5rem] overflow-hidden text-[0.95rem] leading-relaxed text-ocean-900/80">
+                    {r.body.join(" ")}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent"
+                    />
                   </span>
-                  <span className="mt-auto flex items-end justify-between gap-4 pt-8 text-sm">
+                  <span className="mt-auto flex items-end justify-between gap-4 pt-6 text-sm">
                     <span>
                       <span className="block font-medium">{r.name}</span>
                       <span className="block text-ocean-900/80">{reviewDate(r.date)}</span>
