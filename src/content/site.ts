@@ -253,17 +253,6 @@ export const freeChapter = {
 
 /** Media kit. TODO(content): real files and appearances. */
 export const media = {
-  bios: {
-    short:
-      "Don Owens is an engineer, patent holder, attorney, and author of Burn Fuel Better: From Helpless to Hopeful in the Race Against Climate Change.",
-    medium:
-      "Don Owens is an engineer, patent holder, and attorney who has spent his career turning technical ideas into real-world results. His book, Burn Fuel Better, offers a practical, hopeful path through climate change by focusing on how the world can burn the fuels it already uses far more cleanly and efficiently.",
-  },
-  downloads: [
-    { label: "Book cover (front)", file: "/images/cover.webp", meta: "WEBP · 1000×1500" },
-    { label: "Author headshot", file: null, meta: "Coming soon" },
-    { label: "One-page press sheet", file: null, meta: "Coming soon" },
-  ] as { label: string; file: string | null; meta: string }[],
   topics: [
     "Why climate messaging leaves people paralyzed, and how to fix it",
     "The case for burning fuel better while the energy transition scales",
