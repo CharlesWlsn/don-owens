@@ -346,6 +346,7 @@ export const praise = {
 export const professional = {
   review: {
     outlet: "Readers' Favorite",
+    logo: { src: "/images/readers-favorite.png", width: 430, height: 66 },
     reviewer: "Luwi Nyakansaila",
     rating: 5,
     date: "2026-08-26",
@@ -359,6 +360,7 @@ export const professional = {
   press: [
     {
       outlet: "Motive Post",
+      logo: { src: "/images/motivepost.png", width: 1863, height: 296 },
       kind: "Press release via Pinion Newswire",
       headline: "Burn Fuel Better: A Practical Path from Climate Anxiety to Climate Action",
       date: "2026-06-26",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Atmosphere } from "@/components/motion/Atmosphere";
@@ -47,7 +48,14 @@ export default function ReviewsPage() {
             {/* Readers' Favorite: the independent, rated review */}
             <figure className="flex flex-col rounded-[2rem] bg-white p-8 shadow-[0_40px_80px_-50px_rgba(14,58,92,0.6)] ring-1 ring-ocean-900/8 md:p-12 lg:col-span-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="display text-[0.95rem] tracking-[0.12em] text-ocean-900">{professional.review.outlet}</p>
+                <Image
+                  src={professional.review.logo.src}
+                  width={professional.review.logo.width}
+                  height={professional.review.logo.height}
+                  alt={professional.review.outlet}
+                  sizes="240px"
+                  className="h-9 w-auto md:h-10"
+                />
                 <span className="flex items-center gap-3 rounded-full bg-sky-100 px-4 py-2 text-sm">
                   <Stars />
                   <span className="font-medium">Five-star review</span>
@@ -92,7 +100,10 @@ export default function ReviewsPage() {
                     className="absolute inset-0 bg-[url(/textures/sky.webp)] bg-cover bg-center opacity-20 mix-blend-screen transition-[scale] duration-700 ease-out-expo group-hover:scale-105"
                   />
                   <span className="relative eyebrow text-sky-300">Press feature</span>
-                  <span className="relative mt-6 block display text-[0.95rem] tracking-[0.12em]">{p.outlet}</span>
+                  {/* The wordmark is dark navy, so it sits on a white plate to read on the navy card. */}
+                  <span className="relative mt-6 inline-flex self-start rounded-xl bg-white px-4 py-3 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]">
+                    <Image src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.outlet} sizes="200px" className="h-6 w-auto" />
+                  </span>
                   <span className="relative mt-4 block text-[clamp(1.35rem,2vw,1.7rem)] font-light leading-snug">
                     {p.headline}
                   </span>
