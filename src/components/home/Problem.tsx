@@ -37,6 +37,35 @@ export function Problem() {
           }
         );
 
+        // "we look away.": as the statement scrolls out, those words turn away, drifting right one
+        // after another. Smaller on phones, where the phrase sits near the screen edge.
+        const muted = (split.words as HTMLElement[]).filter((w) => w.closest("[data-statement-muted]"));
+        gsap.fromTo(
+          muted,
+          { x: 0 },
+          {
+            x: (i) => (16 + i * 22) * (window.innerWidth < 768 ? 0.4 : 1),
+            ease: "none",
+            scrollTrigger: { trigger: q("[data-statement]")[0], start: "bottom 55%", end: "bottom 10%", scrub: true },
+          }
+        );
+
+        // The smog closes in: a dark vignette tightens around the section while you read it.
+        // It only darkens the edges, so it can only raise text contrast.
+        const vignette = q("[data-p-vignette]");
+        gsap.set(vignette, { autoAlpha: 1 });
+        gsap.fromTo(
+          vignette,
+          { scale: 1.6 },
+          { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 60%", end: "bottom 85%", scrub: true } }
+        );
+
+        // Section label: the rule draws in, then "01" and "Helpless" slide in after it.
+        gsap
+          .timeline({ scrollTrigger: { trigger: q("[data-p-head]")[0], start: "top 85%", once: true } })
+          .from(q("[data-p-rule]"), { scaleX: 0, transformOrigin: "left center", duration: 1.2, ease: "expo.inOut" })
+          .from(q("[data-p-label]"), { x: -14, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.12 }, 0.2);
+
         gsap.from(q("[data-stat]"), {
           y: 50,
           autoAlpha: 0,
@@ -79,12 +108,18 @@ export function Problem() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-smog-900 via-smog-950/30 to-smog-950"
       />
+      {/* Closing-in vignette: hidden until GSAP runs it, so reduced motion keeps today's look. */}
+      <div
+        aria-hidden="true"
+        data-p-vignette
+        className="pointer-events-none invisible absolute -inset-[25%] -z-10 bg-[radial-gradient(ellipse_at_center,transparent_32%,rgba(13,19,20,0.88)_72%)]"
+      />
 
       <div className="container-x">
-        <div className="flex items-center gap-4">
-          <span className="eyebrow text-steel-300">01</span>
-          <span className="h-px w-10 bg-steel-400/40" />
-          <h2 id="problem-title" className="eyebrow text-steel-300">
+        <div data-p-head className="flex items-center gap-4">
+          <span data-p-label className="eyebrow text-steel-300">01</span>
+          <span data-p-rule className="h-px w-10 bg-steel-400/40" />
+          <h2 data-p-label id="problem-title" className="eyebrow text-steel-300">
             Helpless
           </h2>
         </div>
