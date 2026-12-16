@@ -24,6 +24,23 @@ export function Problem() {
         // brightest drifting smoke behind it (7:1 typical), so not-yet-lit words stay readable.
         // The closing "we look away." is steel-300 by design and stays as it is.
         const split = SplitText.create(q("[data-statement]"), { type: "words", aria: "none" });
+
+        // The statement surfaces slowly as you scroll down and sinks back as you scroll up:
+        // words fade in and rise, first to last, tied to scroll position. `scrub: 1.6` adds a
+        // soft lag so it eases rather than tracking the scrollbar exactly. Words are fully
+        // opaque by the time the paragraph's top reaches mid-screen, before the reading zone.
+        gsap.fromTo(
+          split.words,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: "none",
+            stagger: 0.08,
+            scrollTrigger: { trigger: q("[data-statement]")[0], start: "top 95%", end: "top 45%", scrub: 1.6 },
+          }
+        );
+
         const words = (split.words as HTMLElement[]).filter((w) => !w.closest("[data-statement-muted]"));
         words.forEach((w) => (w.style.color = "var(--ps-ink)"));
         gsap.fromTo(
