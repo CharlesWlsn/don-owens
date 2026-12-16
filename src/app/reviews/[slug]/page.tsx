@@ -59,7 +59,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       {/* Full review */}
       <section data-theme="light" className="bg-cloud-50 py-24 text-ocean-900 md:py-32">
         <article className="container-x">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-5xl">
             <span aria-hidden="true" className="display block text-[6rem] leading-[0.6] text-sky-500/40">
               &ldquo;
             </span>
