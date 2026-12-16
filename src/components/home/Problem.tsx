@@ -19,13 +19,18 @@ export function Problem() {
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motion, () => {
-        // Words light up as you read down the statement.
+        // Words ink in as you read down the statement: steel-300 to white, tweened through a
+        // CSS var. The text is large (30px+), so AA needs 3:1; steel-300 measures 3.3:1 on the
+        // brightest drifting smoke behind it (7:1 typical), so not-yet-lit words stay readable.
+        // The closing "we look away." is steel-300 by design and stays as it is.
         const split = SplitText.create(q("[data-statement]"), { type: "words", aria: "none" });
+        const words = (split.words as HTMLElement[]).filter((w) => !w.closest("[data-statement-muted]"));
+        words.forEach((w) => (w.style.color = "var(--ps-ink)"));
         gsap.fromTo(
-          split.words,
-          { opacity: 0.14 },
+          words,
+          { "--ps-ink": "#b3c1c5" },
           {
-            opacity: 1,
+            "--ps-ink": "#ffffff",
             ease: "none",
             stagger: 0.1,
             scrollTrigger: { trigger: q("[data-statement]")[0], start: "top 75%", end: "bottom 45%", scrub: true },
@@ -90,7 +95,7 @@ export function Problem() {
         >
           The headlines say it&apos;s already too late. The solutions sound expensive, distant, and
           political. So most of us do the only thing that feels possible:{" "}
-          <span className="text-steel-300">we look away.</span>
+          <span data-statement-muted className="text-steel-300">we look away.</span>
         </p>
 
         <div data-stats className="mt-20 grid gap-12 md:mt-28 md:grid-cols-3 md:gap-10">
