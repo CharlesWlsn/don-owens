@@ -15,15 +15,21 @@ export const site = {
     "Burn Fuel Better by Don Owens is a practical, engineer's guide to climate change: how we can cut emissions from the fuels we already burn, starting now.",
   credential: "Patent-owning engineer, lawyer, and climate change crusader",
   email: {
-    general: "hello@burnfuelbetter.com", // TODO(content)
     media: "media@burnfuelbetter.com", // TODO(content)
-    speaking: "speaking@burnfuelbetter.com", // TODO(content)
   },
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO(content)
     { label: "X", href: "https://x.com/" }, // TODO(content)
     { label: "Instagram", href: "https://www.instagram.com/" }, // TODO(content)
   ],
+} as const;
+
+/** /contact: a single full-screen card. The email copies to the clipboard on click. */
+export const contact = {
+  eyebrow: "Get in touch",
+  title: "Contact",
+  lead: "Have a question, a comment, or a literary inquiry? Feel free to reach out.",
+  email: "sd3@dwto.com",
 } as const;
 
 export const nav = [
