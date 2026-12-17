@@ -64,6 +64,18 @@ export function ContactHero() {
           .from(splits.flatMap((s) => s.chars), { yPercent: 110, duration: 1.4, stagger: 0.04 }, 0.2)
           .fromTo(q("[data-intro='lead']"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.1 }, 0.7)
           .fromTo(q("[data-intro='email']"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.9);
+        // The dark clouds themselves drift: the smoke texture slowly sways and swells,
+        // like the home hero's smog, under the faster drifting smoke layers.
+        gsap.to(q("[data-contact-smoke]"), {
+          xPercent: 5,
+          yPercent: -3,
+          scale: 1.06,
+          duration: 14,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+
         return () => splits.forEach((s) => s.revert());
       });
     },
@@ -91,7 +103,8 @@ export function ContactHero() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-smog-900 [mask-image:linear-gradient(90deg,#000_46%,transparent_54%)]"
       >
-        <div className="absolute inset-0 bg-[url(/textures/smoke.webp)] bg-cover bg-center" />
+        {/* Oversized so the slow drift below never shows an edge. */}
+        <div data-contact-smoke className="absolute -inset-[8%] bg-[url(/textures/smoke.webp)] bg-cover bg-center" />
         <Atmosphere kind="smoke" reverse />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-smog-900/70" />
       </div>
