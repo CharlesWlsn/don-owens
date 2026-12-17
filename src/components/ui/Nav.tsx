@@ -7,6 +7,8 @@ import { book, nav } from "@/content/site";
 import { gsap, MQ, useGSAP } from "@/lib/gsap";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { ArrowUpRight } from "./Icons";
+import { specularColors } from "./Button";
+import SpecularButton from "./SpecularButton";
 import { Wordmark } from "./Wordmark";
 
 /**
@@ -138,15 +140,18 @@ export function Nav() {
             </ul>
 
             <div className="flex items-center gap-2">
-              <a
+              <SpecularButton
                 href={book.amazon.primary}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/buy hidden h-10 items-center gap-2 rounded-full bg-cta px-5 text-[0.8rem] font-medium text-white transition-colors hover:bg-cta-hover sm:inline-flex md:h-11"
+                size={null}
+                radius={999}
+                {...specularColors.primary}
+                className="group/buy hidden h-10 gap-2 px-5 text-[0.8rem] sm:inline-flex md:h-11"
               >
                 Buy the book
                 <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/buy:-translate-y-0.5 group-hover/buy:translate-x-0.5" />
-              </a>
+              </SpecularButton>
               <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
@@ -193,15 +198,18 @@ export function Nav() {
             ))}
           </ul>
           <div className="overflow-hidden">
-            <a
+            <SpecularButton
               data-menu-item
               href={book.amazon.primary}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-14 items-center justify-center gap-2 rounded-full bg-cta text-white"
+              size={null}
+              radius={999}
+              {...specularColors.primary}
+              className="flex h-14 w-full gap-2"
             >
               Buy on Amazon <ArrowUpRight className="size-4" />
-            </a>
+            </SpecularButton>
           </div>
         </div>
       )}

@@ -25,7 +25,8 @@ npm run build        # every page prerenders static except /api/subscribe
 
 - `src/content/site.ts`: **all copy, links, stats, reviews.** Placeholders are tagged `TODO(content)`. Never invent statistics: every stat needs a `source` and a `sourceUrl`.
 - `src/components/home/*`: home sections in page order (Hero → Problem → Turn → InsideBook → AuthorTeaser → Praise → FinalCta).
-- `src/components/ui/*`: shared UI (Book3D, Nav, Footer, Button, PageHeader, Accordion, Timeline, VideoGallery).
+- `src/components/ui/*`: shared UI (Book3D, Nav, Footer, Button, PageHeader, Accordion, Timeline, VideoGallery, SpecularButton).
+- Buttons: `Button` renders a `SpecularButton` (React Bits, ported to TSX): the variant's fill plus a WebGL light on the edge that follows the cursor. Use `specularColors` from `Button.tsx` for one-off buttons (Nav, VideoGallery, CopyButton). WebGL starts only after the first interaction, once on screen, in idle time; until then a CSS hairline draws the edge. `specular={false}` gives the plain button.
 - `src/components/motion/*`: Reveal, SplitHeading, Counter, Parallax, Marquee, SmoothScroll (Lenis).
 - `src/lib/gsap.ts`: plugin registration and the `MQ` media queries. `src/lib/schedule.ts`: `useDeferredGSAP`.
 - `src/app/api/subscribe/route.ts` + `src/lib/kit.ts`: Kit v4 signup endpoint, kept for a future form (no page posts to it right now). It runs in stub mode when `KIT_API_KEY` or `KIT_FORM_ID` is missing.

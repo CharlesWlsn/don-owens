@@ -1,13 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { specularColors } from "./Button";
 import { Check, Copy } from "./Icons";
+import SpecularButton from "./SpecularButton";
 
 export function CopyButton({ text, label = "Copy", className = "" }: { text: string; label?: string; className?: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <button
-      type="button"
+    <SpecularButton
+      size={null}
+      radius={999}
+      {...specularColors["outline-light"]}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -17,10 +21,10 @@ export function CopyButton({ text, label = "Copy", className = "" }: { text: str
           /* clipboard blocked: no-op */
         }
       }}
-      className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-medium tracking-wide ring-1 transition-colors ${className}`}
+      className={`h-9 gap-2 px-4 text-xs tracking-wide ${className}`}
     >
       {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
       <span aria-live="polite">{copied ? "Copied" : label}</span>
-    </button>
+    </SpecularButton>
   );
 }

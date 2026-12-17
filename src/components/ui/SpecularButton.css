@@ -1,0 +1,118 @@
+/*
+ * SpecularButton (React Bits), adapted:
+ * - in @layer components so Tailwind utilities passed via className win,
+ * - press feedback uses the `scale` property, not `transform`, so it never
+ *   fights GSAP (Reveal/SplitHeading animate these buttons' transforms),
+ * - the glass body color is a CSS var, so hover can swap it,
+ * - a CSS hairline in the base color draws the edge until WebGL starts
+ *   ([data-lit]), so the button looks finished from first paint.
+ */
+/* Tailwind's layer order, declared up front: if this file loads before globals.css,
+   its first `@layer components` would otherwise fix components as the lowest layer and
+   let Tailwind's base reset override component styles (e.g. .container-x padding). */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .specular-button {
+    --sb-radius: 18px;
+    --sb-tint: #ffffff;
+    --sb-tint-hover: var(--sb-tint);
+    --sb-tint-opacity: 0.04;
+    --sb-blur: 0px;
+    --sb-text-color: #f5f5f5;
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin: 0;
+    border: 0;
+    border-radius: var(--sb-radius);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--sb-text-color);
+    background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), transparent);
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(var(--sb-blur));
+    backdrop-filter: blur(var(--sb-blur));
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.3s ease;
+  }
+
+  .specular-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    border: 1px solid color-mix(in srgb, var(--sb-base, #525252) 60%, transparent);
+    pointer-events: none;
+  }
+
+  .specular-button[data-lit]::before {
+    display: none;
+  }
+
+  .specular-button:hover {
+    background: color-mix(in srgb, var(--sb-tint-hover) calc(var(--sb-tint-opacity) * 100%), transparent);
+  }
+
+  .specular-button:active {
+    scale: 0.97;
+  }
+
+  .specular-button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--sb-text-color) 55%, transparent);
+    outline-offset: 3px;
+  }
+
+  .specular-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .specular-button:disabled:active {
+    scale: none;
+  }
+
+  .specular-button--sm {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+  }
+
+  .specular-button--md {
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+
+  .specular-button--lg {
+    padding: 18px 38px;
+    font-size: 1.125rem;
+  }
+
+  .specular-button__light {
+    position: absolute;
+    inset: -24px;
+    z-index: 1;
+    display: block;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    pointer-events: none;
+  }
+
+  .specular-button__label {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+  }
+}

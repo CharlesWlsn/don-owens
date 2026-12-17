@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { gsap, MQ } from "@/lib/gsap";
+import { specularColors } from "./Button";
 import { ChevronLeft, ChevronRight, Close, Play } from "./Icons";
+import SpecularButton from "./SpecularButton";
 
 type Video = { id: string; title: string; channel: string };
 
@@ -20,7 +22,7 @@ export function VideoGallery({ videos }: { videos: readonly Video[] }) {
   const [index, setIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
   const count = videos.length;
   const open = index !== null;
@@ -142,35 +144,41 @@ export function VideoGallery({ videos }: { videos: readonly Video[] }) {
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-2">
-                  <button
-                    type="button"
+                  <SpecularButton
                     onClick={() => step(-1)}
                     aria-label="Previous video"
-                    className="flex size-12 items-center justify-center rounded-full ring-1 ring-white/25 transition-colors hover:bg-white/10"
+                    size={null}
+                    radius={999}
+                    {...specularColors["outline-dark"]}
+                    className="size-12"
                   >
                     <ChevronLeft className="size-5" />
-                  </button>
-                  <button
-                    type="button"
+                  </SpecularButton>
+                  <SpecularButton
                     onClick={() => step(1)}
                     aria-label="Next video"
-                    className="flex size-12 items-center justify-center rounded-full ring-1 ring-white/25 transition-colors hover:bg-white/10"
+                    size={null}
+                    radius={999}
+                    {...specularColors["outline-dark"]}
+                    className="size-12"
                   >
                     <ChevronRight className="size-5" />
-                  </button>
+                  </SpecularButton>
                 </div>
               </div>
             </div>
 
-            <button
+            <SpecularButton
               ref={closeRef}
-              type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close video"
-              className="absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition-colors hover:bg-white/20 md:right-8 md:top-8"
+              size={null}
+              radius={999}
+              {...specularColors["outline-dark"]}
+              className="absolute right-4 top-4 size-12 md:right-8 md:top-8"
             >
               <Close className="size-5" />
-            </button>
+            </SpecularButton>
           </div>
         )}
       </dialog>
